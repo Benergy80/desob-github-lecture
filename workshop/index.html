@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workshop: an identity for your project page · DESOB 3022</title>
+<style>
+@font-face { font-family: "Geist"; src: url("../assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; }
+@page { size: letter; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #e9e7e1; color: #16150f; font: 400 10.5pt/1.4 "Geist", system-ui, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.bar { max-width: 8.5in; margin: 16px auto 0; padding: 0 4px; display: flex; justify-content: space-between; font-size: 14px; color: #4b4a44; }
+.bar button { font: inherit; padding: 6px 14px; border: 1px solid #16150f; background: #16150f; color: #f6f5f1; border-radius: 5px; cursor: pointer; }
+.sheet { width: 8.5in; height: 11in; margin: 16px auto; background: #fff; padding: .6in .65in .55in; display: flex; flex-direction: column; page-break-after: always; overflow: hidden; }
+.rh { display: flex; justify-content: space-between; font-size: 8.5pt; color: #6e6c64; border-bottom: 1px solid rgba(22,21,15,.2); padding-bottom: 6pt; margin-bottom: 14pt; }
+h1 { font-size: 21pt; font-weight: 500; letter-spacing: -.015em; margin: 0 0 4pt; line-height: 1.1; }
+h2 { font-size: 11pt; font-weight: 500; margin: 0 0 6pt; padding-bottom: 4pt; border-bottom: 1px solid #16150f; }
+p { margin: 0; }
+.lede { font-size: 11.5pt; color: #4b4a44; max-width: 62ch; margin-bottom: 12pt; }
+.small { font-size: 8.5pt; color: #6e6c64; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22pt; flex: 1; min-height: 0; }
+.q { display: flex; flex-direction: column; margin-bottom: 9pt; }
+.q span { font-size: 9.5pt; }
+.w { border-bottom: 1px solid rgba(22,21,15,.3); height: 19pt; }
+.col { display: flex; flex-direction: column; }
+.box { border: 1px solid rgba(22,21,15,.45); border-radius: 3pt; }
+.lbl { font-size: 8.5pt; color: #6e6c64; margin-top: 3pt; }
+.n { display: inline-block; width: 14pt; color: #6e6c64; }
+.foot { margin-top: auto; padding-top: 8pt; border-top: 1px solid rgba(22,21,15,.2); font-size: 8.5pt; color: #6e6c64; display: flex; justify-content: space-between; gap: 2em; }
+@media print { body { background: #fff; } .bar { display: none; } .sheet { margin: 0; } }
+</style>
+</head>
+<body>
+<div class="bar"><span>Workshop worksheet, three pages, US Letter</span><button onclick="print()">Print</button></div>
+
+<!-- page 1 -->
+<section class="sheet">
+  <div class="rh"><span>DESOB 3022 · Publishing your work with GitHub</span><span>Workshop · 1 of 3</span></div>
+  <h1>An identity for your project page</h1>
+  <p class="lede">Optional, in class, on paper, about 45 minutes. You will leave with a name, a mark, a color and a drawing of your page, all taken from facts about you and your project.</p>
+  <h2>Step 1. An inventory of you · 10 minutes</h2>
+  <p class="small" style="margin-bottom:8pt">Write fast. Give specific answers: a street, a tool, a year. This page is private. You decide later which parts go on your page.</p>
+  <div class="cols">
+    <div class="col">
+      <p class="lbl" style="margin:0 0 4pt">About you</p>
+      <div class="q"><span>Where did you grow up, and what did that place look like?</span><i class="w" style="height:20pt"></i><i class="w" style="height:20pt"></i><i class="w" style="height:20pt"></i></div>
+      <div class="q"><span>What did you make before you came to this school?</span><i class="w" style="height:20pt"></i><i class="w" style="height:20pt"></i><i class="w" style="height:20pt"></i></div>
+      <div class="q"><span>Which material or tool do you reach for first?</span><i class="w" style="height:20pt"></i><i class="w" style="height:20pt"></i><i class="w" style="height:20pt"></i></div>
+      <div class="q"><span>What object have you kept for years, and why?</span><i class="w" style="height:20pt"></i><i class="w" style="height:20pt"></i><i class="w" style="height:20pt"></i></div>
+      <div class="q"><span>What do friends ask you to fix or make?</span><i class="w" style="height:20pt"></i><i class="w" style="height:20pt"></i><i class="w" style="height:20pt"></i></div>
+      <div class="q"><span>Which languages, scripts or alphabets are yours?</span><i class="w" style="height:20pt"></i><i class="w" style="height:20pt"></i><i class="w" style="height:20pt"></i></div>
+    </div>
+    <div class="col">
+      <p class="lbl" style="margin:0 0 4pt">About this project</p>
+      <div class="q"><span>What does your object want?</span><i class="w" style="height:20pt"></i><i class="w" style="height:20pt"></i><i class="w" style="height:20pt"></i></div>
+      <div class="q"><span>What would it never do?</span><i class="w" style="height:20pt"></i><i class="w" style="height:20pt"></i><i class="w" style="height:20pt"></i></div>
+      <div class="q"><span>Which words did someone use about it in crit?</span><i class="w" style="height:20pt"></i><i class="w" style="height:20pt"></i><i class="w" style="height:20pt"></i></div>
+      <div class="q"><span>What color is it in your head, and where does that color come from?</span><i class="w" style="height:20pt"></i><i class="w" style="height:20pt"></i><i class="w" style="height:20pt"></i></div>
+      <div class="q"><span>What should a visitor feel on the first screen?</span><i class="w" style="height:20pt"></i><i class="w" style="height:20pt"></i><i class="w" style="height:20pt"></i></div>
+      <div class="q"><span>Circle the three answers on this page that only you could have written.</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Name</span><span>Keep this page. It is not handed in.</span></div>
+</section>
+
+<!-- page 2 -->
+<section class="sheet">
+  <div class="rh"><span>DESOB 3022 · Publishing your work with GitHub</span><span>Workshop · 2 of 3</span></div>
+  <h2>Step 2. Name, mark, color and type · 15 minutes</h2>
+  <p class="small" style="margin-bottom:10pt">Take every choice from your inventory.</p>
+  <div style="display:grid;grid-template-columns:.8fr 1.2fr;gap:22pt;flex:1;min-height:0">
+    <div class="col">
+      <p><span class="n">1</span>Write your name ten ways</p>
+      <p class="lbl" style="margin:0 0 2pt 14pt">In full, as initials, in lowercase, by hand, next to the project's name. Circle one.</p>
+      <i class="w" style="height:54pt"></i><i class="w" style="height:54pt"></i><i class="w" style="height:54pt"></i><i class="w" style="height:54pt"></i><i class="w" style="height:54pt"></i><i class="w" style="height:54pt"></i><i class="w" style="height:54pt"></i><i class="w" style="height:54pt"></i><i class="w" style="height:54pt"></i><i class="w" style="height:54pt"></i>
+    </div>
+    <div class="col">
+      <p><span class="n">2</span>Draw three marks</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8pt;margin-top:5pt">
+        <div><div class="box" style="height:150pt"></div><p class="lbl">Wordmark</p></div>
+        <div><div class="box" style="height:150pt"></div><p class="lbl">Monogram</p></div>
+        <div><div class="box" style="height:150pt"></div><p class="lbl">Symbol, from your object</p></div>
+      </div>
+      <p style="margin-top:20pt"><span class="n">3</span>Choose one color</p>
+      <div style="display:grid;grid-template-columns:92pt 1fr;gap:12pt;margin-top:5pt">
+        <div class="box" style="height:90pt"></div>
+        <div><p class="lbl" style="margin:0">Its name</p><i class="w" style="display:block"></i><p class="lbl">Where it comes from</p><i class="w" style="display:block"></i></div>
+      </div>
+      <p style="margin-top:20pt"><span class="n">4</span>Draw five letters in the kind of type that fits</p>
+      <p class="lbl" style="margin:0 0 4pt 14pt">Narrow or wide, sharp or soft.</p>
+      <div class="box" style="height:120pt"></div>
+      <p style="margin-top:20pt"><span class="n">5</span>Finish the sentence</p>
+      <p style="margin-top:20pt">I make <i class="w" style="display:inline-block;width:38%"></i> that <i class="w" style="display:inline-block;width:38%"></i>.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Test each choice. Could it belong to someone else in this room? Does it read at the size of a browser tab? Does it work in one color?</span></div>
+</section>
+
+<!-- page 3 -->
+<section class="sheet">
+  <div class="rh"><span>DESOB 3022 · Publishing your work with GitHub</span><span>Workshop · 3 of 3</span></div>
+  <h2>Step 3. Draw the page · 15 minutes</h2>
+  <div style="display:grid;grid-template-columns:1fr 2.1in;gap:18pt;flex:1;min-height:0">
+    <div class="box" style="position:relative;height:100%">
+      <div style="border-bottom:1px solid rgba(22,21,15,.45);height:20pt;display:flex;align-items:center;gap:4pt;padding:0 8pt">
+        <i style="width:6pt;height:6pt;border:1px solid rgba(22,21,15,.45);border-radius:50%"></i><i style="width:6pt;height:6pt;border:1px solid rgba(22,21,15,.45);border-radius:50%"></i><i style="width:6pt;height:6pt;border:1px solid rgba(22,21,15,.45);border-radius:50%"></i>
+        <span class="small" style="margin-left:8pt">your-username.github.io /</span>
+      </div>
+      <div style="position:absolute;left:0;right:0;top:36%;border-top:1px dashed rgba(22,21,15,.3)"><span class="small" style="position:absolute;right:6pt;top:-13pt">first screen ends about here</span></div>
+    </div>
+    <div class="col" style="font-size:9.5pt">
+      <p><span class="n">1</span>Place your name or mark first.</p>
+      <p style="margin-top:7pt"><span class="n">2</span>Draw the first screen: your sentence and your strongest image.</p>
+      <p style="margin-top:7pt"><span class="n">3</span>Add the other sections in the order a visitor should meet them.</p>
+      <p style="margin-top:7pt"><span class="n">4</span>Write margin notes below for color, mood and anything that moves.</p>
+      <p class="lbl" style="margin-top:14pt">Margin notes</p>
+      <i class="w" style="height:24pt"></i><i class="w" style="height:24pt"></i><i class="w" style="height:24pt"></i><i class="w" style="height:24pt"></i><i class="w" style="height:24pt"></i><i class="w" style="height:24pt"></i><i class="w" style="height:24pt"></i><i class="w" style="height:24pt"></i>
+      <p style="margin-top:16pt"><span class="n">5</span>Photograph this page flat. Name the photo <b style="font-weight:500">02-page-plan.jpg</b> and upload it to <b style="font-weight:500">assets/sketches</b> in your repository.</p>
+      <p class="small" style="margin-top:auto">Then build the page from this drawing: by hand from the starter page, or by attaching the photo and your file list for the Gemini Assistant.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Pin up for five minutes. Ask one question of each sheet: whose page is this?</span><span>Name</span></div>
+</section>
+</body>
+</html>
