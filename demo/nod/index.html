@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nod: a desk lamp that gets tired before you do</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230f0e0c%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22%23ffab5c%22/%3E%3C/svg%3E">
+<meta name="description" content="Nod is a desk lamp that notices how long you have been working, then slowly bows its head and dims, so the break feels like its idea.">
+<style>
+@font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+:root {
+  --night: #0f0e0c;
+  --night-2: #1a1814;
+  --line: #2e2a23;
+  --paper: #efe9df;
+  --dim: #a39d91;
+  --glow: #ffab5c;
+  --glow-2: #ff8b3d;
+  --pad: clamp(20px, 5vw, 72px);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--night); color: var(--paper); font: 400 18px/1.55 "Space Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: var(--glow); }
+
+/* top bar */
+.bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 14px var(--pad); background: rgba(15,14,12,.82); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.bar b { font-weight: 700; letter-spacing: .02em; }
+.bar nav { display: flex; gap: 22px; align-items: center; font-size: 15px; color: var(--dim); }
+.bar nav a { color: inherit; text-decoration: none; }
+.bar nav a:hover { color: var(--paper); }
+.present-btn { font: inherit; font-size: 14px; color: var(--night); background: var(--glow); border: 0; border-radius: 999px; padding: 7px 16px; cursor: pointer; font-weight: 600; }
+.present-btn:hover { background: #ffc285; }
+
+section { padding: clamp(56px, 9vw, 120px) var(--pad); border-bottom: 1px solid var(--line); }
+.kicker { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--glow); margin: 0 0 18px; font-weight: 600; }
+h2 { font-size: clamp(30px, 4vw, 52px); line-height: 1.05; margin: 0 0 24px; font-weight: 600; letter-spacing: -.01em; }
+p { max-width: 62ch; }
+
+/* 1 hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 80px); align-items: center; min-height: calc(100vh - 58px); padding-top: clamp(40px, 6vw, 80px); }
+.hero h1 { font-size: clamp(96px, 16vw, 230px); line-height: .82; margin: 0 0 28px; font-weight: 700; letter-spacing: -.04em; }
+.hero .lede { font-size: clamp(22px, 2.4vw, 32px); line-height: 1.25; margin: 0 0 18px; max-width: 18ch; }
+.hero .sub { color: var(--dim); max-width: 40ch; margin: 0; }
+.stage { position: relative; background: radial-gradient(120% 90% at 60% 100%, #1d1a15 0%, var(--night) 70%); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; aspect-ratio: 5 / 4; }
+.stage svg { width: 100%; height: 100%; display: block; }
+.controls { position: absolute; left: 18px; right: 18px; bottom: 14px; display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; font-size: 14px; color: var(--dim); }
+.controls input[type=range] { width: 100%; accent-color: var(--glow); }
+.controls output { font-variant-numeric: tabular-nums; color: var(--paper); min-width: 9ch; text-align: right; }
+.label-anim { position: absolute; top: 14px; left: 18px; font-size: 13px; color: var(--dim); }
+.state { position: absolute; top: 12px; right: 18px; font-size: 13px; color: var(--glow); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+
+/* placeholder slots a chatbot leaves for material it doesn't have */
+.slot { border: 1.5px dashed #4a443a; border-radius: 14px; display: grid; place-items: center; text-align: center; color: var(--dim); padding: 24px; font-size: 16px; }
+.slot code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; color: var(--paper); }
+.video { aspect-ratio: 16 / 9; max-width: 980px; }
+.video .play { width: 64px; height: 64px; border-radius: 50%; border: 1.5px solid #6d6556; display: grid; place-items: center; margin: 0 auto 16px; }
+
+/* 3 why */
+.why p { font-size: clamp(20px, 2vw, 26px); line-height: 1.45; max-width: 46ch; }
+.why .note { font-size: 15px; color: var(--dim); max-width: 60ch; }
+
+/* 4 behavior map */
+.map { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 14px; align-items: stretch; max-width: 1200px; }
+.node { border: 1px solid var(--line); background: var(--night-2); border-radius: 14px; padding: 22px 22px 24px; }
+.node h3 { margin: 0 0 10px; font-size: 15px; letter-spacing: .1em; color: var(--glow); }
+.node p { margin: 0; font-size: 17px; }
+.arrow { align-self: center; color: #6d6556; font-size: 28px; }
+.return { margin-top: 18px; max-width: 1200px; border: 1px dashed #4a443a; border-radius: 14px; padding: 16px 22px; color: var(--dim); font-size: 16px; }
+.return b { color: var(--paper); font-weight: 600; }
+
+/* 5 process */
+.strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.strip figure { margin: 0; }
+.strip .frame { aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: #fcfbf8; }
+.strip .frame img { width: 100%; height: 100%; object-fit: cover; }
+.strip .slot { aspect-ratio: 4 / 3; font-size: 14px; padding: 14px; }
+.strip figcaption { margin-top: 10px; font-size: 15px; color: var(--dim); }
+
+/* 6 parts + code */
+.build { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+.parts { list-style: none; margin: 0; padding: 0; }
+.parts li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.parts li span:last-child { color: var(--dim); text-align: right; }
+.code { position: relative; background: #15130f; border: 1px solid var(--line); border-radius: 14px; }
+.code pre { margin: 0; padding: 22px 22px 24px; overflow: auto; font: 400 14px/1.6 "JetBrains Mono", ui-monospace, monospace; color: #e7e0d2; max-height: 560px; }
+.code .c { color: #8b8476; }
+.code .k { color: var(--glow); }
+.copy { position: absolute; top: 12px; right: 12px; font: 600 13px "Space Grotesk", sans-serif; background: #2a261f; color: var(--paper); border: 1px solid #3a352c; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+
+footer { padding: 40px var(--pad) 56px; color: var(--dim); font-size: 15px; display: flex; flex-wrap: wrap; gap: 8px 40px; justify-content: space-between; }
+footer p { margin: 0; max-width: 70ch; }
+
+/* present mode: every section is one screen; arrow keys move between them */
+body.presenting { overflow: hidden; }
+body.presenting main { height: 100vh; overflow-y: auto; scroll-snap-type: y mandatory; }
+body.presenting .bar { display: none; }
+body.presenting section { min-height: 100vh; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: center; border-bottom: 0; }
+body.presenting section.hero { display: grid; min-height: 100vh; }
+body.presenting footer { display: none; }
+.counter { position: fixed; right: 22px; bottom: 18px; font-size: 13px; color: var(--dim); display: none; z-index: 30; font-variant-numeric: tabular-nums; }
+body.presenting .counter { display: block; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .map { grid-template-columns: 1fr; }
+  .arrow { transform: rotate(90deg); justify-self: center; }
+  .strip { grid-template-columns: repeat(2, 1fr); }
+  .build { grid-template-columns: 1fr; }
+  .bar nav a { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <b>Nod</b>
+  <nav>
+    <a href="#behavior">Behavior</a>
+    <a href="#process">Process</a>
+    <a href="#build">Build</a>
+    <button class="present-btn" id="present" title="Present this page (P)">Present</button>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- 1 · hero: big title left, the lamp right (from the page plan) -->
+  <section class="hero" id="top">
+    <div>
+      <h1>Nod</h1>
+      <p class="lede">A desk lamp that gets tired before you do.</p>
+      <p class="sub">It notices how long you have been at the desk. After about an hour it slowly bows its head and dims, so the break feels like its idea.</p>
+    </div>
+    <div class="stage" id="stage">
+      <span class="label-anim">Animation of the behavior, not footage</span>
+      <span class="state" id="state">Awake</span>
+      <svg viewBox="0 0 600 480" role="img" aria-label="Animated lamp that bows its head and dims as time passes">
+        <defs>
+          <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#ffd4a3" stop-opacity=".75"/>
+            <stop offset="1" stop-color="#ff9a4a" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="pool" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#ffb066" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#ffb066" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <line x1="40" y1="400" x2="560" y2="400" stroke="#3a352c" stroke-width="2"/>
+        <ellipse id="pool" cx="380" cy="402" rx="150" ry="22" fill="url(#pool)"/>
+        <!-- base with the sensor's two eyes -->
+        <rect x="120" y="352" width="190" height="48" rx="8" fill="#26231d" stroke="#4a443a"/>
+        <circle cx="168" cy="376" r="11" fill="#14120f" stroke="#5a5347"/><circle cx="200" cy="376" r="11" fill="#14120f" stroke="#5a5347"/>
+        <circle cx="168" cy="376" r="4" fill="#3a352c"/><circle cx="200" cy="376" r="4" fill="#3a352c"/>
+        <!-- arm -->
+        <rect x="252" y="150" width="14" height="204" rx="5" fill="#2b2822" stroke="#4a443a"/>
+        <!-- head rotates about the elbow -->
+        <g id="head" transform="rotate(32 259 140)">
+          <polygon id="beamShape" points="352,118 560,40 560,240 352,162" fill="url(#beam)"/>
+          <rect x="270" y="134" width="36" height="12" rx="4" fill="#2b2822" stroke="#4a443a"/>
+          <polygon points="300,124 352,100 352,180 300,156" fill="#2f2b24" stroke="#5a5347"/>
+          <ellipse id="bulb" cx="352" cy="140" rx="9" ry="40" fill="#ffcf96"/>
+        </g>
+        <circle cx="259" cy="140" r="20" fill="#26231d" stroke="#5a5347"/>
+        <circle cx="259" cy="140" r="5" fill="#5a5347"/>
+      </svg>
+      <div class="controls">
+        <label for="mins">Time at the desk</label>
+        <input id="mins" type="range" min="0" max="70" step="1" value="0">
+        <output id="minsOut">0 min</output>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · video -->
+  <section id="video">
+    <p class="kicker">In use</p>
+    <h2>Video, 30 to 90 seconds</h2>
+    <div class="slot video">
+      <div>
+        <div class="play" aria-hidden="true">▶</div>
+        [Your video goes here: someone working at the desk until Nod bows.]<br>
+        Upload it as <code>assets/video/nod-demo.mp4</code>, under 25 MB.
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · why -->
+  <section class="why" id="why">
+    <p class="kicker">Why</p>
+    <h2>A break that isn't a reminder</h2>
+    <p>Alarms tell you to stop. Nod gets sleepy instead. When the light droops, the desk feels finished for now, and leaving is easier than ignoring it.</p>
+    <p class="note">[Draft written from the notes on the sketch. Rewrite it in your own words before the review.]</p>
+  </section>
+
+  <!-- 4 · behavior map -->
+  <section id="behavior">
+    <p class="kicker">Behavior map</p>
+    <h2>Sense → Interpret → Act</h2>
+    <div class="map">
+      <div class="node"><h3>SENSE</h3><p>The HC-SR04 checks every second whether someone is in the chair, and counts the minutes.</p></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node"><h3>INTERPRET</h3><p>Fifty minutes in, it reads that as “you've been here too long.” At sixty, as “time to stop.”</p></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node"><h3>ACT</h3><p>The servo bows the head about 40°, slowly, while the warm LEDs fade toward a glow.</p></div>
+    </div>
+    <div class="return"><b>And back:</b> leave the desk for five minutes and Nod wakes up, lifts its head and returns to full light.</div>
+  </section>
+
+  <!-- 5 · process -->
+  <section id="process">
+    <p class="kicker">Process</p>
+    <h2>Sketch, foam, wiring, final</h2>
+    <div class="strip">
+      <figure><div class="frame"><img src="assets/sketches/01-lamp.jpg" alt="Pen sketch of Nod: lamp on a base with two sensor eyes, servo in the elbow, head bowing about 40 degrees"></div><figcaption>First sketch, p. 12</figcaption></figure>
+      <figure><div class="slot">[Foam model photo]<br><code>assets/process/02-foam.jpg</code></div><figcaption>Foam model</figcaption></figure>
+      <figure><div class="slot">[Wiring photo]<br><code>assets/process/03-wiring.jpg</code></div><figcaption>Breadboard</figcaption></figure>
+      <figure><div class="slot">[Final object]<br><code>assets/process/04-final.jpg</code></div><figcaption>Final</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 6 · parts + code -->
+  <section id="build">
+    <p class="kicker">Build</p>
+    <h2>Parts and code</h2>
+    <div class="build">
+      <ul class="parts">
+        <li><span>Arduino Uno</span><span>in the base</span></li>
+        <li><span>HC-SR04 distance sensor</span><span>the eyes</span></li>
+        <li><span>SG90 servo</span><span>the elbow</span></li>
+        <li><span>3 warm white LEDs + 2N2222</span><span>the light</span></li>
+        <li><span>220 Ω and 1 kΩ resistors</span><span></span></li>
+        <li><span>Foam, then a 3D-printed shade</span><span></span></li>
+      </ul>
+      <div class="code">
+        <button class="copy" data-copy="nodCode">Copy</button>
+<pre id="nodCode"><span class="c">// Nod: bows and dims after about an hour at the desk</span>
+<span class="k">#include</span> &lt;Servo.h&gt;
+Servo neck;
+<span class="k">const int</span> TRIG = 9, ECHO = 10, LIGHT = 6, NECK = 5;
+<span class="k">unsigned long</span> seated = 0, away = 0;
+
+<span class="k">void</span> setup() {
+  pinMode(TRIG, OUTPUT); pinMode(ECHO, INPUT);
+  neck.attach(NECK);
+}
+
+<span class="k">long</span> distanceCm() {
+  digitalWrite(TRIG, LOW);  delayMicroseconds(2);
+  digitalWrite(TRIG, HIGH); delayMicroseconds(10);
+  digitalWrite(TRIG, LOW);
+  <span class="k">return</span> pulseIn(ECHO, HIGH, 30000) / 58;
+}
+
+<span class="k">void</span> loop() {
+  <span class="k">long</span> d = distanceCm();
+  <span class="k">bool</span> someone = d &gt; 0 &amp;&amp; d &lt; 90;        <span class="c">// someone in the chair</span>
+  <span class="k">if</span> (someone) { seated++; away = 0; }
+  <span class="k">else if</span> (++away &gt; 300) seated = 0;   <span class="c">// 5 min away: wake up</span>
+
+  <span class="c">// seconds seated: 3000 = 50 min, fully asleep 10 min later</span>
+  <span class="k">float</span> tired = constrain(((<span class="k">long</span>)seated - 3000) / 600.0, 0.0, 1.0);
+  neck.write(90 + tired * 40);              <span class="c">// bow about 40°</span>
+  analogWrite(LIGHT, 255 - tired * 215);    <span class="c">// dim to a glow</span>
+  delay(1000);
+}</pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Concept, drawings and writing: [your name]. Page drafted with [the chatbot you used] from two pen drawings, then edited by hand.</p>
+  <p>Fonts: Space Grotesk and JetBrains Mono (SIL Open Font License).</p>
+</footer>
+<div class="counter" id="counter"></div>
+
+<script>
+// ---- the lamp: one number (minutes at the desk) drives the head angle and the light ----
+const head = document.getElementById('head'), pool = document.getElementById('pool');
+const beam = document.getElementById('beamShape'), bulb = document.getElementById('bulb');
+const slider = document.getElementById('mins'), out = document.getElementById('minsOut'), stateEl = document.getElementById('state');
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+function draw(min) {
+  const tired = smooth(45, 62, min);
+  const angle = 32 + 40 * tired, light = 1 - 0.82 * tired;
+  head.setAttribute('transform', `rotate(${angle.toFixed(2)} 259 140)`);
+  beam.style.opacity = light; bulb.style.opacity = 0.35 + 0.65 * light;
+  const a = angle * Math.PI / 180, reach = Math.min(420, 260 / Math.tan(a));
+  pool.setAttribute('cx', (259 + reach * 0.9).toFixed(1));
+  pool.style.opacity = light;
+  out.textContent = Math.round(min) + ' min';
+  stateEl.textContent = min < 45 ? 'Awake' : min < 58 ? 'Yawning' : 'Asleep';
+}
+let t = 0, last = performance.now(), manual = -Infinity;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick(now) {
+  const dt = (now - last) / 1000; last = now;
+  if (performance.now() - manual > 5000 && !reduce) {
+    // auto loop: work for 70 "minutes" in 9 s, rest 2 s, then you leave and it wakes over 2.5 s
+    t = (t + dt) % 13.5;
+    const min = t < 9 ? t / 9 * 70 : t < 11 ? 70 : 70 * (1 - (t - 11) / 2.5);
+    slider.value = min; draw(min);
+  }
+  requestAnimationFrame(tick);
+}
+slider.addEventListener('input', () => { manual = performance.now(); draw(+slider.value); });
+draw(0); requestAnimationFrame(tick);
+
+// ---- copy buttons ----
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+  await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).innerText);
+  b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1600);
+}));
+
+// ---- present mode: P or the button; arrows, space and page keys move one section ----
+const main = document.getElementById('main'), counter = document.getElementById('counter');
+const sections = [...document.querySelectorAll('main section')];
+let i = 0;
+function present(on) {
+  document.body.classList.toggle('presenting', on);
+  if (on) { go(0); document.documentElement.requestFullscreen?.().catch(() => {}); }
+  else if (document.fullscreenElement) document.exitFullscreen();
+}
+function go(n) {
+  i = Math.max(0, Math.min(sections.length - 1, n));
+  sections[i].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  counter.textContent = `${i + 1} / ${sections.length}`;
+}
+document.getElementById('present').addEventListener('click', () => present(true));
+addEventListener('keydown', e => {
+  if (e.target.matches('input, textarea')) return;
+  const on = document.body.classList.contains('presenting');
+  if (e.key === 'p' || e.key === 'P') { present(!on); return; }
+  if (!on) return;
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(i + 1); }
+  if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(i - 1); }
+  if (e.key === 'Escape') present(false);
+});
+main.addEventListener('scroll', () => {
+  if (!document.body.classList.contains('presenting')) return;
+  const n = Math.round(main.scrollTop / innerHeight);
+  if (n !== i) { i = n; counter.textContent = `${i + 1} / ${sections.length}`; }
+}, { passive: true });
+</script>
+</body>
+</html>
