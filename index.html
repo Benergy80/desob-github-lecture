@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Publish the work, keep the link · DESOB 3022</title>
-<meta name="description" content="Final class, DESOB 3022: GitHub as a free home for your images, project pages and presentations.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%2316150f%22/%3E%3Crect x=%229%22 y=%229%22 width=%2214%22 height=%2214%22 rx=%223%22 fill=%22%23e8452c%22/%3E%3C/svg%3E">
+<title>Publishing your work with GitHub · DESOB 3022</title>
+<meta name="description" content="Final class, DESOB 3022: GitHub as a free home for your files, your project page and your presentations.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2316150f%22/%3E%3Cpath d=%22M9 22V10h14%22 fill=%22none%22 stroke=%22%23f6f5f1%22 stroke-width=%222.5%22/%3E%3C/svg%3E">
 <style>
 @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Geist Mono"; src: url("assets/fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
@@ -13,360 +13,329 @@
 :root {
   --ink: #16150f;
   --ink-2: #4b4a44;
-  --mute: #86847c;
+  --mute: #6e6c64;
   --paper: #f6f5f1;
   --card: #ffffff;
-  --line: #dcd9d1;
-  --coral: #e8452c;
-  --coral-soft: #fbe3de;
-  --night: #16150f;
-  --night-line: #34332c;
+  --line: rgba(22, 21, 15, .14);
+  --accent: #c2391f;        /* used for one thing only: the part you click or change */
+  --accent-soft: #f6e3de;
 
-  /* one unit = 1/100 of a 16:9 stage that fits the window, so every slide fits any projector */
+  /* one unit = 1/100 of a 16:9 stage that fits the window */
   --u: min(1vw, 1.7778vh);
-  --pad-x: calc(var(--u) * 5.2);
-  --pad-y: calc(var(--u) * 3.8);
-  --t-hero: calc(var(--u) * 6.4);
-  --t-title: calc(var(--u) * 3.6);
-  --t-lede: calc(var(--u) * 1.75);
-  --t-body: calc(var(--u) * 1.3);
-  --t-small: calc(var(--u) * 1.0);
-  --t-mono: calc(var(--u) * 1.02);
+  --px: calc(var(--u) * 5);
+  --t-title: calc(var(--u) * 3.2);
+  --t-lede: calc(var(--u) * 1.95);
+  --t-body: calc(var(--u) * 1.55);
+  --t-small: calc(var(--u) * 1.12);
+  --t-mono: calc(var(--u) * 1.12);
   --gap: calc(var(--u) * 2.4);
-  --r: calc(var(--u) * .9);
+  --r: calc(var(--u) * .4);
 }
 * { box-sizing: border-box; }
 html { scroll-snap-type: y mandatory; background: var(--paper); }
-body { margin: 0; color: var(--ink); font-family: "Geist", system-ui, sans-serif; font-size: var(--t-body); line-height: 1.42; -webkit-font-smoothing: antialiased; }
+body { margin: 0; color: var(--ink); font-family: "Geist", system-ui, sans-serif; font-size: var(--t-body); line-height: 1.45; -webkit-font-smoothing: antialiased; }
 img, video { display: block; max-width: 100%; }
-code, .mono { font-family: "Geist Mono", ui-monospace, monospace; }
-a { color: inherit; }
+code, .mono { font-family: "Geist Mono", ui-monospace, monospace; font-size: .94em; }
+a { color: inherit; text-underline-offset: .2em; }
+h1, h2, h3 { margin: 0; font-weight: 500; }
+p { margin: 0; }
 
 /* ---------- slide frame ---------- */
-.slide { position: relative; height: 100vh; height: 100svh; scroll-snap-align: start; padding: var(--pad-y) var(--pad-x) calc(var(--pad-y) * 1.25); display: flex; flex-direction: column; overflow: hidden; border-bottom: 1px solid var(--line); }
-.slide.dark { background: var(--night); color: var(--paper); border-color: var(--night-line); }
-.tag { font-size: var(--t-small); color: var(--mute); margin: 0 0 calc(var(--u) * 1.6); font-weight: 500; letter-spacing: .01em; }
-.tag b { color: var(--coral); font-weight: 600; }
-.dark .tag { color: #9c9a90; }
-h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -.02em; }
-h2 { font-size: var(--t-title); line-height: 1.04; max-width: 24ch; }
-.lede { font-size: var(--t-lede); line-height: 1.3; color: var(--ink-2); max-width: 38ch; margin: calc(var(--u) * 1.2) 0 0; }
-.dark .lede { color: #c9c6bb; }
+.slide { position: relative; height: 100vh; height: 100svh; scroll-snap-align: start; padding: calc(var(--u) * 2.6) var(--px) calc(var(--u) * 4.6); display: flex; flex-direction: column; overflow: hidden; border-bottom: 1px solid var(--line); }
+.rh { display: flex; justify-content: space-between; gap: 2em; font-size: var(--t-small); color: var(--mute); padding-bottom: calc(var(--u) * 1); border-bottom: 1px solid var(--line); margin-bottom: calc(var(--u) * 2.8); }
+.pn { position: absolute; right: var(--px); bottom: calc(var(--u) * 1.7); font-size: var(--t-small); color: var(--mute); font-variant-numeric: tabular-nums; }
+h2 { font-size: var(--t-title); line-height: 1.1; letter-spacing: -.015em; max-width: 30ch; }
+.lede { font-size: var(--t-lede); line-height: 1.32; color: var(--ink-2); max-width: 50ch; margin-top: calc(var(--u) * 1); }
 .body { flex: 1; min-height: 0; margin-top: calc(var(--u) * 2.6); }
+.flexcol { display: flex; flex-direction: column; }
 .small { font-size: var(--t-small); color: var(--mute); }
-.coral { color: var(--coral); }
-
-/* ---------- chrome: progress, counter, hint ---------- */
-.progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--coral); width: 0; z-index: 50; transition: width .35s ease; }
-.counter { position: fixed; right: calc(var(--u) * 2); bottom: calc(var(--u) * 1.4); z-index: 50; font: 500 var(--t-small) "Geist Mono", monospace; color: var(--mute); font-variant-numeric: tabular-nums; mix-blend-mode: difference; color: #a9a7a0; }
-.hint { position: fixed; left: calc(var(--u) * 2); bottom: calc(var(--u) * 1.4); z-index: 50; font-size: var(--t-small); color: #a9a7a0; mix-blend-mode: difference; transition: opacity .6s; }
+.two { color: var(--ink-2); }
+.you { color: var(--accent); }
+figure { margin: 0; }
+figcaption, .cap { font-size: var(--t-small); color: var(--mute); margin-top: calc(var(--u) * .9); }
+.hint { position: fixed; left: var(--px); bottom: calc(var(--u) * 1.7); z-index: 50; font-size: var(--t-small); color: var(--mute); transition: opacity .4s; }
 .hint.gone { opacity: 0; }
-kbd { font: 500 .9em "Geist Mono", monospace; border: 1px solid currentColor; border-radius: 4px; padding: 0 .35em; }
+kbd { font: 500 .9em "Geist Mono", monospace; border: 1px solid currentColor; border-radius: 3px; padding: 0 .35em; }
+.cols { display: grid; gap: var(--gap); align-items: start; }
+.c2 { grid-template-columns: 1fr 1fr; }
+.c3 { grid-template-columns: repeat(3, 1fr); }
+.col-h { font-size: var(--t-small); color: var(--mute); padding-bottom: calc(var(--u) * .8); border-bottom: 1px solid var(--ink); margin-bottom: calc(var(--u) * 1.2); font-weight: 400; }
+.col p + p { margin-top: calc(var(--u) * 1); }
+.plain { margin: 0; padding-left: 1.1em; }
+.plain li + li { margin-top: .45em; }
+.big { font-size: calc(var(--u) * 2.1); line-height: 1.35; }
+.foot { margin-top: auto; padding-top: calc(var(--u) * 1.4); border-top: 1px solid var(--line); color: var(--ink-2); max-width: 86ch; }
 
 /* ---------- 1 title ---------- */
-.title-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: calc(var(--u) * 5); align-items: center; flex: 1; }
-.title-grid h1 { font-size: calc(var(--u) * 5.5); line-height: .98; letter-spacing: -.035em; }
-.title-grid h1 span { color: var(--coral); }
-.mosaic { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--u) * .6); }
-.mosaic img { aspect-ratio: 1; object-fit: cover; border-radius: calc(var(--u) * .5); transition: opacity .9s ease; }
+.title { justify-content: space-between; padding-top: calc(var(--u) * 5); }
+.title .meta { font-size: var(--t-body); color: var(--ink-2); line-height: 1.5; }
+.title h1 { font-size: calc(var(--u) * 5.6); line-height: 1.04; letter-spacing: -.03em; max-width: 16ch; }
+.title .lede { font-size: calc(var(--u) * 2); max-width: 34ch; margin-top: calc(var(--u) * 1.6); }
+.strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: calc(var(--u) * .6); }
+.strip img { aspect-ratio: 1; object-fit: cover; border-radius: var(--r); width: 100%; }
 
-/* ---------- 2 twice ---------- */
-.twice { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: start; }
-.medium { border: 1px solid var(--line); background: var(--card); border-radius: var(--r); padding: calc(var(--u) * 2.4); display: flex; flex-direction: column; gap: calc(var(--u) * 1.2); }
-.medium h3 { font-size: calc(var(--u) * 2.4); }
-.medium .what { font: 500 var(--t-mono) "Geist Mono", monospace; color: var(--ink-2); background: var(--paper); border: 1px solid var(--line); border-radius: calc(var(--u) * .5); padding: calc(var(--u) * .9) calc(var(--u) * 1.1); word-break: break-all; }
-.medium.live { border-color: var(--coral); }
-.medium.live .what { color: var(--coral); background: var(--coral-soft); border-color: transparent; }
-.medium ul { margin: 0; padding-left: 1.1em; color: var(--ink-2); font-size: var(--t-lede); line-height: 1.35; }
-.medium li + li { margin-top: .35em; }
-.icon-file, .icon-link { width: calc(var(--u) * 4.4); height: calc(var(--u) * 4.4); }
+/* ---------- part pages ---------- */
+.part { justify-content: flex-start; }
+.part .no { margin-top: auto; }
+.part ol { margin-bottom: auto !important; }
+.part .no { font-size: var(--t-lede); color: var(--mute); }
+.part h2 { font-size: calc(var(--u) * 4); letter-spacing: -.02em; margin: calc(var(--u) * .6) 0 calc(var(--u) * 2.2); }
+.part ol { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); max-width: calc(var(--u) * 52); }
+.part li { padding: calc(var(--u) * .7) 0; border-bottom: 1px solid var(--line); font-size: var(--t-lede); color: var(--ink-2); }
 
-/* ---------- 3 what github is ---------- */
-.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); height: 100%; }
-.term { display: grid; grid-template-rows: 1fr auto calc(var(--u) * 4.2); gap: calc(var(--u) * 1); min-height: 0; }
-.term .pic { flex: 1; min-height: 0; border: 1px solid var(--line); background: var(--card); border-radius: var(--r); padding: calc(var(--u) * 1.8); display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u) * .7); font: 500 var(--t-mono) "Geist Mono", monospace; color: var(--ink-2); }
-.term h3 { font-size: calc(var(--u) * 2); margin-top: calc(var(--u) * .6); }
-.term p { margin: 0; color: var(--ink-2); max-width: 30ch; }
+.part-img { position: absolute; right: var(--px); top: 50%; transform: translateY(-46%); width: calc(var(--u) * 31); aspect-ratio: 4 / 3; object-fit: cover; object-position: top center; border-radius: var(--r); border: 1px solid var(--line); }
+.part h2, .part ol, .part .no { max-width: calc(var(--u) * 53) !important; }
+.spec { border: 1px solid var(--line); background: var(--card); border-radius: var(--r); padding: calc(var(--u) * 1.4); display: grid; gap: calc(var(--u) * .7); }
+.spec .row2 { display: grid; grid-template-columns: calc(var(--u) * 7) 1fr; gap: calc(var(--u) * 1.2); align-items: center; border-top: 1px solid var(--line); padding-top: calc(var(--u) * .7); }
+.spec .row2:first-child { border-top: 0; padding-top: 0; }
+.spec .k { font-size: var(--t-small); color: var(--mute); }
+.spec .chip { width: calc(var(--u) * 5); height: calc(var(--u) * 2.2); background: #f29a3f; border-radius: 3px; display: inline-block; vertical-align: middle; margin-right: .6em; }
+.spec svg { height: calc(var(--u) * 2.8); width: auto; display: block; }
+.spec img { height: calc(var(--u) * 4.4); width: auto; border-radius: 3px; }
+.screens { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-top: calc(var(--u) * 1.2); }
+.scr { height: calc(var(--u) * 9.5); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--card); }
+.scr img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.scr.generic { padding: calc(var(--u) * 1.6); display: grid; grid-template-rows: auto auto 1fr; gap: calc(var(--u) * .8); color: var(--mute); }
+.scr.generic b { font-weight: 500; font-size: calc(var(--u) * 1.7); }
+.scr.generic .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--u) * .8); }
+.scr.generic .g3 i { background: #e7e5df; border-radius: 3px; }
+
+/* ---------- tables and lists with rules ---------- */
+table { width: 100%; border-collapse: collapse; font-size: calc(var(--u) * 1.5); }
+th, td { text-align: left; padding: calc(var(--u) * .8) calc(var(--u) * 1.2) calc(var(--u) * .8) 0; border-bottom: 1px solid var(--line); vertical-align: top; font-weight: 400; }
+thead th { font-size: var(--t-small); color: var(--mute); border-bottom: 1px solid var(--ink); }
+tbody th { color: var(--mute); width: 24%; }
+td.num { font-variant-numeric: tabular-nums; font-size: calc(var(--u) * 1.9); white-space: nowrap; width: 20%; }
+.outline { list-style: none; margin: 0; padding: 0; counter-reset: o; border-top: 1px solid var(--ink); }
+.outline li { counter-increment: o; display: grid; grid-template-columns: calc(var(--u) * 4) calc(var(--u) * 14) 1fr; align-items: baseline; padding: calc(var(--u) * 1.1) 0; border-bottom: 1px solid var(--line); }
+.outline li::before { content: counter(o); color: var(--mute); font-variant-numeric: tabular-nums; }
+.outline b { font-weight: 500; font-size: calc(var(--u) * 2.1); }
+.outline span { color: var(--ink-2); font-size: var(--t-lede); }
+.outline li.plainrow { counter-increment: none; }
+.outline li.plainrow::before { content: ""; }
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; border-top: 1px solid var(--line); }
+.steps li { counter-increment: s; display: grid; grid-template-columns: calc(var(--u) * 2.6) 1fr; padding: calc(var(--u) * .95) 0; border-bottom: 1px solid var(--line); }
+.steps li::before { content: counter(s); color: var(--mute); font-variant-numeric: tabular-nums; }
+.steps b, .checks b { font-weight: 500; }
+
+/* ---------- terms ---------- */
+.c3.terms { height: 100%; align-items: stretch; }
+.term { display: grid; grid-template-rows: 1fr auto; gap: calc(var(--u) * 1); min-height: 0; height: 100%; }
+.term .pic { min-height: 0; border: 1px solid var(--line); background: var(--card); border-radius: var(--r); padding: calc(var(--u) * 1.8); display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u) * .7); font-family: "Geist Mono", monospace; font-size: var(--t-mono); color: var(--ink-2); }
+.term h3 { font-size: calc(var(--u) * 1.9); }
+.term p { color: var(--ink-2); max-width: 32ch; min-height: calc(var(--u) * 4); margin-top: calc(var(--u) * .3); }
 .commit { display: grid; grid-template-columns: calc(var(--u) * 1.4) 1fr auto; align-items: center; gap: calc(var(--u) * .8); }
-.commit i { width: calc(var(--u) * .9); height: calc(var(--u) * .9); border-radius: 50%; border: 2px solid var(--ink); justify-self: center; }
-.commit:first-child i { background: var(--coral); border-color: var(--coral); }
+.commit i { width: calc(var(--u) * .8); height: calc(var(--u) * .8); border-radius: 50%; border: 1.5px solid var(--ink-2); justify-self: center; }
+.commit:first-child i { background: var(--ink); border-color: var(--ink); }
 .commit span:last-child { color: var(--mute); }
-.browser { border: 1px solid var(--line); border-radius: calc(var(--u) * .6); overflow: hidden; background: var(--paper); }
-.browser .bar { display: flex; gap: calc(var(--u) * .4); align-items: center; padding: calc(var(--u) * .6) calc(var(--u) * .8); border-bottom: 1px solid var(--line); background: var(--card); }
-.browser .bar i { width: calc(var(--u) * .6); height: calc(var(--u) * .6); border-radius: 50%; background: var(--line); }
-.browser .bar span { margin-left: calc(var(--u) * .6); font-size: calc(var(--u) * .82); color: var(--ink-2); }
+.browser { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.browser .bar { padding: calc(var(--u) * .5) calc(var(--u) * .9); border-bottom: 1px solid var(--line); font-size: calc(var(--u) * .85); color: var(--ink-2); background: var(--paper); }
 .browser img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
 
-/* ---------- 4 numbers ---------- */
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); margin-top: calc(var(--u) * 1); }
-.stat { border-top: 2px solid var(--ink); padding-top: calc(var(--u) * 1.2); }
-.stat b { display: block; font-size: calc(var(--u) * 6); font-weight: 600; letter-spacing: -.04em; line-height: 1; }
-.stat:first-child b { color: var(--coral); }
-.stat span { display: block; margin-top: calc(var(--u) * 1); color: var(--ink-2); max-width: 20ch; }
-.fine { margin-top: auto; padding-top: calc(var(--u) * 2); border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); color: var(--ink-2); font-size: var(--t-small); }
-.fine p { margin: 0; }
-
-.gb { margin-top: calc(var(--u) * 4); --lect: .4; }
-.gb-bar { height: calc(var(--u) * 2.2); border: 1.5px solid var(--ink); border-radius: calc(var(--u) * .4); position: relative; overflow: hidden; }
-.gb-bar i { position: absolute; inset: 0 auto 0 0; background: var(--coral); min-width: 3px; }
-.gb p { margin: calc(var(--u) * 1) 0 0; color: var(--ink-2); }
-/* ---------- 5 moves ---------- */
-.moves { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); height: 100%; }
-.move { display: flex; flex-direction: column; border-top: 2px solid var(--ink); padding-top: calc(var(--u) * 1.4); }
-.move .n { font: 500 var(--t-mono) "Geist Mono", monospace; color: var(--coral); }
-.move h3 { font-size: calc(var(--u) * 3.4); margin: calc(var(--u) * .6) 0 calc(var(--u) * .8); }
-.move p { margin: 0; color: var(--ink-2); max-width: 22ch; font-size: var(--t-lede); line-height: 1.3; }
-.move .thumb { margin-top: auto; aspect-ratio: 16/10; border-radius: var(--r); background-size: cover; background-position: center; border: 1px solid var(--line); }
-
-/* ---------- section dividers ---------- */
-.divider { justify-content: center; }
-.divider .n { font: 500 calc(var(--u) * 1.4) "Geist Mono", monospace; color: var(--coral); }
-.divider h2 { font-size: calc(var(--u) * 10); line-height: .95; letter-spacing: -.045em; margin: calc(var(--u) * 1) 0 calc(var(--u) * 1.6); }
-.divider .lede { font-size: calc(var(--u) * 2.3); max-width: 28ch; }
-
-/* ---------- 7 montage ---------- */
+/* ---------- montage ---------- */
 .montage { display: grid; grid-template-columns: .5fr 1.9fr; gap: calc(var(--u) * 3); height: 100%; align-items: start; }
-.montage .copy p { color: var(--ink-2); margin: 0 0 calc(var(--u) * 1.2); max-width: 26ch; font-size: var(--t-lede); line-height: 1.3; }
+.montage .copy p { color: var(--ink-2); font-size: var(--t-lede); line-height: 1.32; max-width: 24ch; }
+.montage .copy p + p { margin-top: calc(var(--u) * 1.2); }
 .grid21 { display: grid; grid-template-columns: auto repeat(7, 1fr); gap: calc(var(--u) * .55); align-items: center; }
 .grid21 .rl { font-size: var(--t-small); color: var(--mute); writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; padding: 0 calc(var(--u) * .3); }
-.grid21 img, .grid21 video { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: calc(var(--u) * .45); background: #e9e7e1; }
-.grid21 .vid { position: relative; }
-.grid21 .vid::after { content: "video"; position: absolute; left: calc(var(--u) * .5); bottom: calc(var(--u) * .45); font: 500 calc(var(--u) * .75) "Geist Mono", monospace; color: #fff; background: rgba(22,21,15,.55); padding: .1em .45em; border-radius: 3px; }
+.grid21 img, .grid21 video { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--r); background: #e9e7e1; }
 
-/* ---------- 8 folder ---------- */
-.folder { display: grid; grid-template-columns: 1.05fr .95fr; gap: calc(var(--u) * 4); height: 100%; }
-.tree { border: 1px solid var(--line); background: var(--card); border-radius: var(--r); padding: calc(var(--u) * 2) calc(var(--u) * 2.2); font: 450 var(--t-mono) / 1.75 "Geist Mono", monospace; color: var(--ink); white-space: pre; position: relative; }
-.tree .d { color: var(--ink); font-weight: 600; }
+/* ---------- folder ---------- */
+.folder { display: grid; grid-template-columns: 1.05fr .95fr; gap: calc(var(--u) * 4); height: 100%; align-items: start; }
+.tree { border: 1px solid var(--line); background: var(--card); border-radius: var(--r); padding: calc(var(--u) * 1.8) calc(var(--u) * 2.2); font: 400 var(--t-mono) / 1.72 "Geist Mono", monospace; white-space: pre; position: relative; }
 .tree .c { color: var(--mute); }
-.tree [data-img] { cursor: default; border-bottom: 1px dashed transparent; }
-.tree [data-img]:hover, .tree [data-img]:focus { color: var(--coral); border-bottom-color: var(--coral); outline: none; }
-.peek { position: absolute; right: calc(var(--u) * 1.6); top: calc(var(--u) * 1.6); width: calc(var(--u) * 13); aspect-ratio: 1; border-radius: calc(var(--u) * .6); object-fit: cover; box-shadow: 0 10px 30px rgba(22,21,15,.18); opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .2s; pointer-events: none; }
-.peek.on { opacity: 1; transform: none; }
-.rules { list-style: none; margin: 0; padding: 0; }
-.rules li { padding: calc(var(--u) * 1.05) 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: calc(var(--u) * 1.5); align-items: baseline; }
-.rules li:first-child { border-top: 1px solid var(--line); }
-.rules code { font-size: var(--t-mono); color: var(--coral); white-space: nowrap; }
+.tree [data-img] { border-bottom: 1px dotted var(--mute); }
+.tree [data-img]:hover, .tree [data-img]:focus { color: var(--accent); border-bottom-color: var(--accent); outline: none; }
+.peek { position: absolute; right: calc(var(--u) * 1.6); top: calc(var(--u) * 1.6); width: calc(var(--u) * 13); aspect-ratio: 1; border-radius: var(--r); object-fit: cover; box-shadow: 0 8px 24px rgba(0,0,0,.08); opacity: 0; transition: opacity .16s; pointer-events: none; }
+.peek.on { opacity: 1; }
+.rules { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.rules li { padding: calc(var(--u) * 1) 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: calc(var(--u) * 1.5); align-items: baseline; }
+.rules code { color: var(--ink-2); white-space: nowrap; }
 
-/* ---------- schematic UI (upload, pages) ---------- */
+/* ---------- schematic screens ---------- */
 .steps-ui { display: grid; grid-template-columns: .9fr 1.1fr; gap: calc(var(--u) * 4); align-items: start; }
-.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
-.steps li { counter-increment: s; display: grid; grid-template-columns: calc(var(--u) * 3) 1fr; gap: calc(var(--u) * .8); padding: calc(var(--u) * 1.05) 0; border-bottom: 1px solid var(--line); }
-.steps li:first-child { border-top: 1px solid var(--line); }
-.steps li::before { content: counter(s, decimal-leading-zero); font: 500 var(--t-mono) "Geist Mono", monospace; color: var(--coral); padding-top: .2em; }
-.steps b { font-weight: 600; }
-.ui { border: 1px solid var(--line); background: var(--card); border-radius: var(--r); padding: calc(var(--u) * 1.8); display: flex; flex-direction: column; gap: calc(var(--u) * 1.1); font-size: calc(var(--u) * 1.05); box-shadow: 0 1px 0 var(--line); }
+.ui { border: 1px solid var(--line); background: var(--card); border-radius: var(--r); padding: calc(var(--u) * 1.8); display: flex; flex-direction: column; gap: calc(var(--u) * 1.1); font-size: calc(var(--u) * 1.2); }
 .ui .crumbs { font-family: "Geist Mono", monospace; font-size: var(--t-mono); color: var(--ink-2); }
-.ui .crumbs b { color: var(--ink); }
+.ui .crumbs b { color: var(--ink); font-weight: 500; }
 .ui .row { display: flex; gap: calc(var(--u) * .8); align-items: center; flex-wrap: wrap; }
-.btn { display: inline-flex; align-items: center; gap: .4em; border: 1px solid var(--line); border-radius: calc(var(--u) * .5); padding: .35em .8em; background: var(--paper); font-weight: 500; white-space: nowrap; }
-.btn.hot { border-color: var(--coral); box-shadow: 0 0 0 calc(var(--u) * .25) var(--coral-soft); }
+.btn { display: inline-flex; align-items: center; gap: .4em; border: 1px solid var(--line); border-radius: var(--r); padding: .35em .8em; background: var(--paper); white-space: nowrap; }
+.btn.hot { border-color: var(--accent); color: var(--accent); }
 .btn.go { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.menu { border: 1px solid var(--line); border-radius: calc(var(--u) * .5); overflow: hidden; width: max-content; }
+.menu { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; width: max-content; }
 .menu div { padding: .4em 1em; }
-.menu .hot { background: var(--coral-soft); color: var(--coral); font-weight: 600; }
-.drop { border: 2px dashed #c9c5bb; border-radius: calc(var(--u) * .6); padding: calc(var(--u) * 1.6); text-align: center; color: var(--ink-2); }
+.menu .hot { background: var(--accent-soft); color: var(--accent); }
+.drop { border: 1.5px dashed rgba(22,21,15,.3); border-radius: var(--r); padding: calc(var(--u) * 1.6); text-align: center; color: var(--ink-2); }
 .chips { display: flex; flex-wrap: wrap; gap: calc(var(--u) * .5); justify-content: center; margin-top: calc(var(--u) * .9); }
-.chips span { font: 500 calc(var(--u) * .85) "Geist Mono", monospace; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: .2em .7em; }
-.field { border: 1px solid var(--line); border-radius: calc(var(--u) * .5); padding: .45em .8em; font-family: "Geist Mono", monospace; font-size: var(--t-mono); background: var(--paper); }
-.field.hot { border-color: var(--coral); }
+.chips span { font: 400 calc(var(--u) * .85) "Geist Mono", monospace; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: .2em .6em; }
+.field { border: 1px solid var(--line); border-radius: var(--r); padding: .45em .8em; font-family: "Geist Mono", monospace; font-size: var(--t-mono); background: var(--paper); }
+.field.hot { border-color: var(--accent); }
 .lbl { font-size: var(--t-small); color: var(--mute); margin-bottom: -.5em; }
 .side { display: grid; grid-template-columns: calc(var(--u) * 11) 1fr; gap: calc(var(--u) * 1.6); }
 .side nav { display: flex; flex-direction: column; gap: .2em; border-right: 1px solid var(--line); padding-right: calc(var(--u) * 1); color: var(--ink-2); }
-.side nav span { padding: .3em .6em; border-radius: calc(var(--u) * .4); }
-.side nav .hot { background: var(--coral-soft); color: var(--coral); font-weight: 600; }
-.live-line { border-top: 1px solid var(--line); padding-top: calc(var(--u) * 1); font-family: "Geist Mono", monospace; font-size: var(--t-mono); color: var(--coral); }
+.side nav span { padding: .3em .6em; border-radius: var(--r); }
+.side nav .hot { background: var(--accent-soft); color: var(--accent); }
+.live-line { border-top: 1px solid var(--line); padding-top: calc(var(--u) * 1); font-family: "Geist Mono", monospace; font-size: var(--t-mono); color: var(--ink-2); }
+.editor { border: 1px solid var(--line); border-radius: var(--r); background: var(--paper); padding: calc(var(--u) * 1) calc(var(--u) * 1.2); font: 400 var(--t-mono) / 1.7 "Geist Mono", monospace; color: var(--ink-2); white-space: pre; overflow: hidden; }
 
-/* ---------- 10 address ---------- */
-.addr { display: flex; flex-direction: column; gap: calc(var(--u) * 1.6); flex: 1; justify-content: center; padding-bottom: calc(var(--u) * 2); }
-.addr .path { font: 500 calc(var(--u) * 3.4) "Geist Mono", monospace; letter-spacing: -.03em; }
-.addr .url { font: 500 calc(var(--u) * 2.15) "Geist Mono", monospace; color: var(--ink-2); word-break: break-all; letter-spacing: -.02em; }
-.addr .url b { color: var(--coral); font-weight: 600; }
-.addr .arrow { font-size: calc(var(--u) * 2.2); color: var(--mute); line-height: 1; }
-.facts3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
-.facts3 div { border-top: 1px solid var(--ink); padding-top: calc(var(--u) * 1); }
-.facts3 h3 { font-size: calc(var(--u) * 1.5); margin-bottom: .35em; }
-.facts3 p { margin: 0; color: var(--ink-2); }
+/* ---------- address ---------- */
+.addr { display: flex; flex-direction: column; gap: calc(var(--u) * 1.4); flex: 1; justify-content: center; padding-bottom: calc(var(--u) * 2); }
+.addr .path { font: 400 calc(var(--u) * 3) "Geist Mono", monospace; letter-spacing: -.02em; }
+.addr .url { font: 400 calc(var(--u) * 2) "Geist Mono", monospace; color: var(--ink-2); word-break: break-all; letter-spacing: -.01em; }
+.addr .arrow { font-size: calc(var(--u) * 2); color: var(--mute); line-height: 1; }
+.defs { display: grid; gap: var(--gap); }
+.defs div { border-top: 1px solid var(--ink); padding-top: calc(var(--u) * 1); }
+.defs h3 { font-size: calc(var(--u) * 1.8); margin-bottom: .3em; }
+.defs p { color: var(--ink-2); max-width: 34ch; }
 
-/* ---------- 12 drawings ---------- */
+/* ---------- identity ---------- */
+.marks { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+.mark { aspect-ratio: 2 / 1; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); display: grid; place-items: center; }
+.mark svg { width: 62%; height: 62%; }
+.marks h3 { font-size: calc(var(--u) * 1.8); margin-top: calc(var(--u) * 1); }
+.marks p { color: var(--ink-2); max-width: 30ch; margin-top: .2em; }
+.quote { font-size: calc(var(--u) * 1.75); line-height: 1.3; max-width: 34ch; }
+.quote.weak { color: var(--mute); }
+
+/* ---------- drawings ---------- */
 .drawings { display: grid; grid-template-columns: 1.33fr .75fr .8fr; gap: calc(var(--u) * 2.2); height: 100%; align-items: start; }
-.drawings figure { margin: 0; }
-.drawings img { border-radius: calc(var(--u) * .5); border: 1px solid var(--line); box-shadow: 0 2px 14px rgba(22,21,15,.06); }
-.drawings figcaption { margin-top: calc(var(--u) * .8); font-size: var(--t-small); color: var(--mute); }
-.drawings .copy p { margin: 0 0 calc(var(--u) * 1.1); color: var(--ink-2); }
-.drawings .copy p:first-child { font-size: var(--t-lede); line-height: 1.3; color: var(--ink); }
-.page-sk img { max-height: calc(var(--u) * 41); width: auto; }
+.drawings img, .sheet img { border-radius: var(--r); border: 1px solid var(--line); }
+.drawings .copy p { color: var(--ink-2); }
+.drawings .copy p + p { margin-top: calc(var(--u) * 1.1); }
+.page-sk img { max-height: calc(var(--u) * 38); width: auto; }
+.sheet img { max-height: calc(var(--u) * 24); width: auto; }
 
-/* ---------- prompts ---------- */
-.prompt-wrap { display: grid; grid-template-columns: .7fr 1.3fr; gap: calc(var(--u) * 4); height: 100%; align-items: start; }
-.prompt { position: relative; border: 1px solid var(--line); background: var(--card); border-radius: var(--r); padding: calc(var(--u) * 3.6) calc(var(--u) * 2.2) calc(var(--u) * 2); font: 450 calc(var(--u) * 1.08) / 1.55 "Geist Mono", monospace; white-space: pre-wrap; color: var(--ink); }
-.prompt .ph { color: var(--coral); }
-.copy-btn { position: absolute; top: calc(var(--u) * 1); right: calc(var(--u) * 1); font: 600 var(--t-small) "Geist", sans-serif; border: 1px solid var(--line); background: var(--paper); border-radius: calc(var(--u) * .5); padding: .3em .8em; cursor: pointer; color: var(--ink); }
-.copy-btn:hover { border-color: var(--ink); }
-.prompt-wrap .copy p { margin: 0 0 calc(var(--u) * 1.2); color: var(--ink-2); }
-.prompt-wrap .copy .chat { display: flex; gap: calc(var(--u) * .7); margin-top: calc(var(--u) * 1.6); }
-.prompt-wrap .copy .chat img { width: calc(var(--u) * 9); aspect-ratio: 1; object-fit: cover; object-position: top left; border-radius: calc(var(--u) * .5); border: 1px solid var(--line); }
+/* ---------- code and prompts ---------- */
+.w-code { display: grid; grid-template-columns: .75fr 1.25fr; gap: calc(var(--u) * 4); height: 100%; align-items: start; }
+.code { position: relative; border: 1px solid var(--line); background: var(--card); border-radius: var(--r); padding: calc(var(--u) * 1.8) calc(var(--u) * 2); font: 400 calc(var(--u) * 1.13) / 1.55 "Geist Mono", monospace; white-space: pre-wrap; }
+.code.has-copy { padding-top: calc(var(--u) * 3.6); }
+.code .c { color: var(--mute); }
+.copy-btn { position: absolute; top: calc(var(--u) * 1); right: calc(var(--u) * 1); font: 400 var(--t-small) "Geist", sans-serif; border: 1px solid var(--line); background: var(--paper); border-radius: var(--r); padding: .3em .8em; cursor: pointer; color: var(--ink); transition: border-color .15s; }
+.copy-btn:hover, .copy-btn:focus-visible { border-color: var(--ink); outline: none; }
+.thumbs { display: flex; gap: calc(var(--u) * .7); margin-top: calc(var(--u) * 1.6); }
+.thumbs img { width: calc(var(--u) * 8); aspect-ratio: 1; object-fit: cover; object-position: top left; border-radius: var(--r); border: 1px solid var(--line); }
 
-/* ---------- 14 live embed ---------- */
+/* ---------- live example ---------- */
 .result { display: grid; grid-template-columns: .55fr 1.45fr; gap: calc(var(--u) * 3); height: 100%; align-items: start; }
-.result > div:last-child { justify-self: end; width: min(100%, calc(var(--u) * 54)); }
-.result .copy p { margin: 0 0 calc(var(--u) * 1.2); color: var(--ink-2); }
-.embed { position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); background: #0f0e0c; box-shadow: 0 18px 50px rgba(22,21,15,.16); }
+.result > figure { justify-self: end; width: min(100%, calc(var(--u) * 52)); }
+.embed { position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); background: #0f0e0c; }
 .embed iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; }
-.embed-bar { display: flex; justify-content: space-between; margin-top: calc(var(--u) * .7); font-size: var(--t-small); color: var(--mute); }
-.embed-bar a { color: var(--coral); text-decoration: none; }
+figcaption.split { display: flex; justify-content: space-between; gap: 2em; }
 
-/* ---------- 15 rounds ---------- */
-.rounds { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 4); height: 100%; }
-.loop { position: relative; aspect-ratio: 1; max-height: 100%; justify-self: center; height: 100%; }
-.loop svg { width: 100%; height: 100%; }
-.asks { display: flex; flex-direction: column; gap: calc(var(--u) * .9); }
-.asks .q { background: var(--card); border: 1px solid var(--line); border-radius: calc(var(--u) * 1.2) calc(var(--u) * 1.2) calc(var(--u) * 1.2) calc(var(--u) * .25); padding: calc(var(--u) * .9) calc(var(--u) * 1.3); max-width: 34ch; }
-.asks .tip { margin-top: auto; padding-top: calc(var(--u) * 1.2); border-top: 1px solid var(--line); color: var(--ink-2); }
+/* ---------- rounds ---------- */
+.rounds { display: grid; grid-template-columns: .8fr 1.2fr; gap: calc(var(--u) * 4); height: 100%; align-items: start; }
+.loop svg { width: 100%; height: auto; max-height: calc(var(--u) * 30); }
+.asks { list-style: none; margin: 0; padding: 0; }
+.asks li { padding: calc(var(--u) * .7) 0; border-bottom: 1px solid var(--line); color: var(--ink-2); }
 
-/* ---------- 17 checklist + 23 activity ---------- */
+/* ---------- checklists ---------- */
 .checks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(var(--u) * 4); }
-.checks li { display: grid; grid-template-columns: calc(var(--u) * 2.6) 1fr; gap: calc(var(--u) * .8); padding: calc(var(--u) * 1.3) 0; border-top: 1px solid var(--line); align-items: start; }
-.checks li b { display: block; font-size: calc(var(--u) * 1.55); font-weight: 600; margin-bottom: .2em; }
-.checks li span { color: var(--ink-2); }
-.box { width: calc(var(--u) * 1.8); height: calc(var(--u) * 1.8); border: 2px solid var(--ink); border-radius: calc(var(--u) * .35); margin-top: .15em; }
+.checks li { display: grid; grid-template-columns: calc(var(--u) * 2.6) 1fr; gap: calc(var(--u) * .8); padding: calc(var(--u) * 1.2) 0; border-top: 1px solid var(--line); align-items: start; }
+.checks b { display: block; font-size: calc(var(--u) * 1.8); margin-bottom: .2em; }
+.checks span { color: var(--ink-2); }
+.box { width: calc(var(--u) * 1.6); height: calc(var(--u) * 1.6); border: 1.5px solid var(--ink); border-radius: 3px; margin-top: .2em; }
 .todo li { cursor: pointer; user-select: none; }
-.todo li.done .box { background: var(--coral); border-color: var(--coral); box-shadow: inset 0 0 0 calc(var(--u) * .3) var(--paper); }
-.todo li.done b { text-decoration: line-through; text-decoration-color: var(--coral); }
+.todo li.done .box { background: var(--ink); box-shadow: inset 0 0 0 calc(var(--u) * .28) var(--paper); }
+.todo li.done b { color: var(--mute); }
 
-/* ---------- 19 folder to slides ---------- */
+/* ---------- folder to slides ---------- */
 .f2s { display: grid; grid-template-columns: .62fr auto 1.9fr; gap: calc(var(--u) * 2.2); align-items: center; height: 100%; }
-.f2s .files { white-space: pre; font: 450 var(--t-mono) / 2.1 "Geist Mono", monospace; border: 1px solid var(--line); background: var(--card); border-radius: var(--r); padding: calc(var(--u) * 1.4) calc(var(--u) * 1.8); }
+.f2s .files { white-space: pre; font: 400 var(--t-mono) / 2.1 "Geist Mono", monospace; border: 1px solid var(--line); background: var(--card); border-radius: var(--r); padding: calc(var(--u) * 1.4) calc(var(--u) * 1.8); }
 .f2s .files .c { color: var(--mute); }
-.f2s .to { font-size: calc(var(--u) * 3); color: var(--coral); }
+.f2s .to { font-size: calc(var(--u) * 2.4); color: var(--mute); }
 .frames { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--u) * 1.1); }
-.frame { aspect-ratio: 16 / 9; border-radius: calc(var(--u) * .5); border: 1px solid var(--line); background: var(--card); overflow: hidden; position: relative; display: grid; place-items: center; }
-.frame .no { position: absolute; left: calc(var(--u) * .5); top: calc(var(--u) * .35); font: 500 calc(var(--u) * .78) "Geist Mono", monospace; color: var(--mute); z-index: 2; }
+.frame { aspect-ratio: 16 / 9; border-radius: var(--r); border: 1px solid var(--line); background: var(--card); overflow: hidden; position: relative; display: grid; place-items: center; }
+.frame .no { position: absolute; left: calc(var(--u) * .5); top: calc(var(--u) * .35); font: 400 calc(var(--u) * .78) "Geist Mono", monospace; color: var(--mute); z-index: 2; }
 .frame img { width: 100%; height: 100%; object-fit: cover; }
-.frame.q { background: var(--night); color: var(--paper); font-weight: 600; font-size: calc(var(--u) * 1.3); padding: 0 1em; text-align: center; }
+.frame.q { background: var(--ink); color: var(--paper); font-size: calc(var(--u) * 1.3); padding: 0 1em; text-align: center; }
 .frame.slotf { border-style: dashed; color: var(--mute); font-size: var(--t-small); }
-.frame.map { gap: .3em; grid-auto-flow: column; font: 600 calc(var(--u) * .7) "Geist", sans-serif; letter-spacing: .06em; }
-.frame.map span { border: 1px solid var(--ink); padding: .5em .6em; border-radius: 3px; }
+.frame.map { gap: .3em; grid-auto-flow: column; font-size: calc(var(--u) * .78); }
+.frame.map span { border: 1px solid var(--ink); padding: .4em .6em; border-radius: 3px; }
 .frame.lamp { background: #0f0e0c; }
-.frame-cap { margin-top: calc(var(--u) * 1.2); color: var(--ink-2); font-size: var(--t-small); }
 
-/* ---------- 21 compare ---------- */
-.compare { width: 100%; border-collapse: collapse; font-size: calc(var(--u) * 1.22); }
-.compare th, .compare td { text-align: left; padding: calc(var(--u) * .78) calc(var(--u) * 1.2); border-bottom: 1px solid var(--line); vertical-align: top; }
-.compare thead th { font-size: var(--t-small); color: var(--mute); font-weight: 500; border-bottom: 2px solid var(--ink); }
-.compare thead th:last-child { color: var(--coral); }
-.compare tbody th { font-weight: 500; color: var(--mute); width: 22%; padding-left: 0; }
-.compare td:last-child { font-weight: 500; }
-.honest { margin-top: auto; padding-top: calc(var(--u) * 1.4); color: var(--ink-2); max-width: 70ch; }
-
-/* ---------- 22 more ---------- */
-.more { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: var(--gap); height: 100%; }
-.more div { border-top: 1px solid var(--ink); padding-top: calc(var(--u) * 1.1); }
-.more svg { width: calc(var(--u) * 3); height: calc(var(--u) * 3); stroke: var(--ink); stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.more h3 { font-size: calc(var(--u) * 1.6); margin: calc(var(--u) * .8) 0 .3em; }
-.more p { margin: 0; color: var(--ink-2); max-width: 30ch; }
-.more code { font-size: .92em; color: var(--coral); }
-
-/* ---------- 24 close ---------- */
-.close { justify-content: center; }
-.close h2 { font-size: calc(var(--u) * 8.2); line-height: .98; letter-spacing: -.04em; max-width: none; }
-.close h2 span { color: var(--coral); }
-.close .here { margin-top: calc(var(--u) * 3); font: 500 calc(var(--u) * 1.5) "Geist Mono", monospace; color: #c9c6bb; word-break: break-all; }
-.close .here b { color: var(--paper); font-weight: 500; }
+/* ---------- closing ---------- */
+.links { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); max-width: calc(var(--u) * 70); }
+.links li { display: grid; grid-template-columns: calc(var(--u) * 16) 1fr; padding: calc(var(--u) * 1) 0; border-bottom: 1px solid var(--line); }
+.links li span:first-child { color: var(--mute); }
+.links a { font-family: "Geist Mono", monospace; font-size: .94em; word-break: break-all; }
 
 /* ---------- phones and narrow windows: one long readable page ---------- */
 @media (max-width: 820px), (max-aspect-ratio: 4/5) {
   html { scroll-snap-type: none; }
-  :root { --u: 12px; --pad-x: 22px; --pad-y: 44px; --t-hero: 46px; --t-title: 31px; --t-lede: 20px; --t-body: 17px; --t-small: 14px; --t-mono: 13.5px; --gap: 18px; --r: 12px; }
-  .slide { height: auto; min-height: 0; overflow: visible; }
-  .title-grid, .twice, .three, .moves, .montage, .folder, .steps-ui, .drawings, .prompt-wrap, .result, .rounds, .f2s, .more, .fine, .facts3 { grid-template-columns: 1fr; height: auto; }
-  .stats { grid-template-columns: 1fr 1fr; }
-  .checks { grid-template-columns: 1fr; }
-  .divider h2 { font-size: 64px; }
-  .divider .lede { font-size: 22px; }
-  .close h2 { font-size: 50px; }
+  :root { --u: 12px; --px: 22px; --t-title: 28px; --t-lede: 19px; --t-body: 17px; --t-small: 14px; --t-mono: 13.5px; --gap: 20px; --r: 5px; }
+  .slide { height: auto; min-height: 0; overflow: visible; padding: 20px var(--px) 44px; }
+  .rh span:first-child, .pn, .hint { display: none; }
+  .c2, .c3, .montage, .folder, .steps-ui, .drawings, .w-code, .result, .rounds, .f2s, .checks, .defs, .marks { grid-template-columns: 1fr !important; height: auto !important; }
+  .term { height: auto; } .term .pic { min-height: 180px; }
+  .title h1 { font-size: 40px; margin-top: 32px; } .title .lede { font-size: 20px; margin-bottom: 32px; }
+  .strip { grid-template-columns: repeat(4, 1fr); } .strip img:nth-child(n+5) { display: none; }
+  .part h2 { font-size: 34px; } .part-img { position: static; transform: none; width: 100%; margin-top: 24px; }
+  .screens { grid-template-columns: 1fr; }
+  .grid21 { grid-template-columns: repeat(3, 1fr); } .grid21 .rl { display: none; }
+  .outline li { grid-template-columns: 28px 1fr; } .outline span { grid-column: 2; }
+  .outline b { font-size: 22px; }
+  .addr .path { font-size: 20px; } .addr .url { font-size: 14px; }
   .f2s .to { transform: rotate(90deg); justify-self: center; }
   .frames { grid-template-columns: repeat(2, 1fr); }
-  .loop { height: auto; width: 100%; max-width: 420px; }
-  .page-sk img { max-height: none; width: 100%; }
-  .tree { white-space: pre; overflow-x: auto; }
-  .compare { font-size: 15px; }
-  .compare tbody th { width: 30%; }
-  .hint, .counter { display: none; }
-  .title-grid h1 { font-size: 46px; }
-  .stat b { font-size: 46px; }
-  .addr .path { font-size: 21px; }
-  .addr .url { font-size: 15px; }
-  .grid21 { grid-template-columns: repeat(3, 1fr); }
-  .grid21 .rl { display: none; }
-  .medium h3, .move h3 { font-size: 28px; }
-  .frame.map { font-size: 9px; }
-  .result > div:last-child { width: 100%; }
-  .move .thumb { aspect-ratio: 16/7; margin-top: 14px; }
-  .term .pic { min-height: 200px; }
+  .page-sk img, .sheet img { max-height: none; width: 100%; }
+  .tree, .editor { overflow-x: auto; }
+  table { font-size: 15px; } td.num { font-size: 18px; }
+  .links li { grid-template-columns: 1fr; }
+  .result > figure { width: 100%; }
+  .quote { font-size: 21px; }
+  .foot { margin-top: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 </style>
 </head>
 <body>
-<div class="progress" id="progress"></div>
-
 <main id="deck">
 
 <!-- 1 -->
-<section class="slide dark" data-title="Title">
-  <p class="tag">DESOB 3022 · Designed Objects · Final class · December 2026</p>
-  <div class="title-grid">
-    <div>
-      <h1>Publish the work.<br><span>Keep the link.</span></h1>
-      <p class="lede">GitHub as a free home for your images, your project page and your presentations.</p>
-    </div>
-    <div class="mosaic" id="mosaic">
-      <img src="assets/class/sketch-04.jpg" alt=""><img src="assets/class/render-02.jpg" alt=""><img src="assets/class/model-03.jpg" alt="">
-      <img src="assets/class/model-05.jpg" alt=""><img src="assets/class/sketch-06.jpg" alt=""><img src="assets/class/render-04.jpg" alt="">
-      <img src="assets/class/render-06.jpg" alt=""><img src="assets/class/model-07.jpg" alt=""><img src="assets/class/sketch-01.jpg" alt="">
-    </div>
+<section class="slide title" data-part="">
+  <p class="meta">DESOB 3022 · Designed Objects<br>School of the Art Institute of Chicago<br>Final class, December 2026</p>
+  <div>
+    <h1>Publishing your work with GitHub</h1>
+    <p class="lede">A free home for your files, your project page and your presentations</p>
   </div>
+  <figure>
+    <div class="strip">
+      <img src="assets/class/sketch-04.jpg" alt=""><img src="assets/class/model-03.jpg" alt=""><img src="assets/class/render-02.jpg" alt=""><img src="assets/class/sketch-06.jpg" alt=""><img src="assets/class/model-05.jpg" alt=""><img src="assets/class/render-04.jpg" alt=""><img src="assets/class/render-06.jpg" alt="">
+    </div>
+    <figcaption>Work from this class, Fall 2026</figcaption>
+  </figure>
 </section>
 
 <!-- 2 -->
-<section class="slide" data-title="Twice">
-  <p class="tag">Before we start</p>
-  <h2>This lecture exists twice</h2>
-  <p class="lede">Same words, same pictures, two formats. Notice what each one can and can't do.</p>
+<section class="slide" data-part="Introduction">
+  <h2>This lecture exists in two formats</h2>
+  <p class="lede">The words and pictures are the same. Watch what each format can and can't do.</p>
   <div class="body">
-    <div class="twice">
-      <div class="medium">
-        <svg class="icon-file" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5h17l9 9v29H12z"/><path d="M29 5v9h9"/><path d="M18 26h14M18 32h14M18 38h9"/></svg>
-        <h3>A slide deck</h3>
-        <div class="what">GitHub lecture.pptx</div>
-        <ul><li>A file you send, or carry on a USB stick</li><li>Opens in PowerPoint, Keynote or Google Slides</li><li>Pictures sit still</li></ul>
+    <div class="cols c2">
+      <div class="col">
+        <h3 class="col-h">A slide deck</h3>
+        <p class="mono">GitHub lecture.pptx</p>
+        <ul class="plain" style="margin-top:calc(var(--u)*1.2)"><li>A file you send, or carry on a USB stick</li><li>Opens in PowerPoint, Keynote or Google Slides</li><li>Pictures and video stay still</li><li>Speaker notes are built in</li></ul>
       </div>
-      <div class="medium live">
-        <svg class="icon-link" viewBox="0 0 48 48" fill="none" stroke="#e8452c" stroke-width="1.8"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c5 5 7.5 11 7.5 18S29 37 24 42M24 6c-5 5-7.5 11-7.5 18S19 37 24 42"/></svg>
-        <h3>A web page</h3>
-        <div class="what" data-here>this page's address</div>
-        <ul><li>A link that opens on any screen, phone included</li><li>Nothing to install, nothing to convert</li><li>Video plays, the demo moves, the prompts copy</li></ul>
+      <div class="col">
+        <h3 class="col-h">A web page</h3>
+        <p class="mono" data-here>this page's address</p>
+        <ul class="plain" style="margin-top:calc(var(--u)*1.2)"><li>A link that opens on any screen, phone included</li><li>Nothing to install or convert</li><li>Video plays and the demo responds</li><li>It stays online after the class ends</li></ul>
       </div>
     </div>
   </div>
 </section>
 
 <!-- 3 -->
-<section class="slide" data-title="What GitHub is">
-  <p class="tag">GitHub, for designers</p>
-  <h2>A folder online that remembers every version and can become a website</h2>
+<section class="slide" data-part="Introduction">
+  <h2>What GitHub is</h2>
+  <p class="lede">A folder online that keeps every version and can be published as a website</p>
   <div class="body">
-    <div class="three">
+    <div class="cols c3 terms">
       <div class="term">
         <div class="pic">
-          <div><b style="color:var(--ink)">nod/</b></div>
-          <div>&nbsp;&nbsp;index.html</div>
-          <div>&nbsp;&nbsp;README.md</div>
-          <div>&nbsp;&nbsp;assets/</div>
-          <div style="color:var(--mute)">&nbsp;&nbsp;&nbsp;&nbsp;sketches/ photos/ video/</div>
+          <div style="color:var(--ink)">nod/</div><div>&nbsp;&nbsp;index.html</div><div>&nbsp;&nbsp;README.md</div><div>&nbsp;&nbsp;assets/</div><div style="color:var(--mute)">&nbsp;&nbsp;&nbsp;&nbsp;sketches/ photos/ video/</div>
         </div>
-        <h3>Repository</h3>
-        <p>Your project folder, online. One per project.</p>
+        <div><h3>Repository</h3><p>Your project folder, online. Make one per project.</p></div>
       </div>
       <div class="term">
         <div class="pic">
@@ -375,95 +344,91 @@ kbd { font: 500 .9em "Geist Mono", monospace; border: 1px solid currentColor; bo
           <div class="commit"><i></i><span>foam models, week 6</span><span>Oct 14</span></div>
           <div class="commit"><i></i><span>first sketches</span><span>Sep 9</span></div>
         </div>
-        <h3>Commit</h3>
-        <p>A saved version, with a note about what changed. Nothing is ever lost.</p>
+        <div><h3>Commit</h3><p>A saved version with a note about what changed. Earlier versions are kept.</p></div>
       </div>
       <div class="term">
         <div class="pic" style="padding:calc(var(--u)*1.4)">
-          <div class="browser">
-            <div class="bar"><i></i><i></i><i></i><span>you.github.io/nod</span></div>
-            <img src="assets/demo/nod-page-small.jpg" alt="The Nod project page">
-          </div>
+          <div class="browser"><div class="bar mono">you.github.io/nod</div><img src="assets/demo/nod-page-small.jpg" alt="A project page in a browser"></div>
         </div>
-        <h3>Pages</h3>
-        <p>The same folder, published as a website. Free.</p>
+        <div><h3>Pages</h3><p>The same folder, published as a website at its own address.</p></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- 4 -->
-<section class="slide" data-title="What's free">
-  <p class="tag">What it costs</p>
-  <h2>Free for what you need</h2>
-  <div class="body" style="display:flex;flex-direction:column">
-    <div class="stats">
-      <div class="stat"><b>$0</b><span>to host a public project page on GitHub Pages</span></div>
-      <div class="stat"><b>1 GB</b><span>per site: room for hundreds of photos and a few videos</span></div>
-      <div class="stat"><b>25 MB</b><span>largest file you can upload in the browser</span></div>
-      <div class="stat"><b>100</b><span>files per drag and drop</span></div>
-    </div>
-    <div class="gb">
-      <div class="gb-bar"><i style="width:calc(var(--lect) * 1%)"></i></div>
-      <p>This whole lecture, with every picture and the video, is <b class="coral" id="lectSize">4 MB</b>. You could fit it on one site about 250 times.</p>
-    </div>
-    <div class="fine">
-      <p>A free account includes unlimited public and private repositories. Pages sites are published from public repositories on the free plan.</p>
-      <p>Verified students can apply for extra tools through GitHub Education at <span class="mono">education.github.com</span>. Limits from docs.github.com, December 2026.</p>
-    </div>
+<section class="slide" data-part="Introduction">
+  <h2>What a free account includes</h2>
+  <div class="body flexcol">
+    <table style="max-width:calc(var(--u)*72)">
+      <thead><tr><th>Limit</th><th>What it covers</th></tr></thead>
+      <tbody>
+        <tr><td class="num">$0</td><td>Hosting a public project page on GitHub Pages</td></tr>
+        <tr><td class="num">1 GB</td><td>One published site. This lecture, with every picture and the video, is about 4 MB.</td></tr>
+        <tr><td class="num">25 MB</td><td>The largest file you can upload in the browser</td></tr>
+        <tr><td class="num">100 files</td><td>One drag and drop</td></tr>
+        <tr><td class="num">Unlimited</td><td>Repositories, public or private. On the free plan, Pages publishes from public ones.</td></tr>
+      </tbody>
+    </table>
+    <p class="foot small">Source: docs.github.com, checked December 2026. Verified students can apply for more through GitHub Education at <span class="mono">education.github.com</span>.</p>
   </div>
 </section>
 
 <!-- 5 -->
-<section class="slide" data-title="Three moves">
-  <p class="tag">Today</p>
-  <h2>Three moves</h2>
-  <div class="body">
-    <div class="moves">
-      <div class="move"><span class="n">01</span><h3>Collect</h3><p>Build a repository of your images and resources.</p><div class="thumb" style="background-image:url(assets/class/model-02.jpg)"></div></div>
-      <div class="move"><span class="n">02</span><h3>Make</h3><p>Turn a drawing into a landing page with your chatbot.</p><div class="thumb" style="background-image:url(assets/demo/page-sketch.jpg);background-position:center 18%"></div></div>
-      <div class="move"><span class="n">03</span><h3>Present</h3><p>Turn the term into an HTML presentation.</p><div class="thumb" style="background-image:url(assets/class/render-05.jpg)"></div></div>
-    </div>
+<section class="slide" data-part="Introduction">
+  <h2>Today</h2>
+  <div class="body flexcol">
+    <ol class="outline">
+      <li><b>Collect</b><span>A repository of your images and resources</span></li>
+      <li><b>Identity</b><span>How you and the work meet a stranger</span></li>
+      <li><b>Build</b><span>A project page, planned with a drawing</span></li>
+      <li><b>Present</b><span>The term's work as an HTML presentation</span></li>
+      <li class="plainrow"><b>Workshop</b><span>Optional, on paper: an identity for your project page</span></li>
+    </ol>
+    <p class="foot">Building and presenting are each shown two ways: by hand, and with the Gemini Assistant. Use either. The GitHub steps are the same.</p>
   </div>
 </section>
 
 <!-- 6 -->
-<section class="slide dark divider" data-title="01 Collect">
-  <span class="n">01</span>
-  <h2>Collect</h2>
-  <p class="lede">Build a repository of your images and resources.</p>
+<section class="slide part" data-part="Part 1 · Collect">
+  <img class="part-img" src="assets/class/bench-parts.jpg" alt="Printed parts from the class laid out on a bench">
+  <p class="no">Part 1</p>
+  <h2>Collect: a repository of your images and resources</h2>
+  <ol><li>What you already have</li><li>Naming files and folders</li><li>Uploading</li><li>File addresses</li></ol>
 </section>
 
 <!-- 7 -->
-<section class="slide" data-title="Your term">
-  <p class="tag"><b>01</b> Collect</p>
-  <h2>Your term is already a folder</h2>
+<section class="slide" data-part="Part 1 · Collect">
+  <h2>You already have the material</h2>
   <div class="body">
     <div class="montage">
       <div class="copy">
-        <p>Sketches, foam models, renders, test videos, behavior maps, code.</p>
-        <p>Most of it is on your phone right now. All fourteen projects are on this slide.</p>
+        <p>Sketches, foam models, renders, test videos, behavior maps and code.</p>
+        <p>Most of it is on your phone. A repository puts it in one place, in order.</p>
       </div>
-      <div class="grid21">
-        <span class="rl">Sketches</span>
-        <img src="assets/class/sketch-01.jpg" alt="Class sketch"><img src="assets/class/sketch-02.jpg" alt="Class sketch"><img src="assets/class/sketch-03.jpg" alt="Class sketch"><img src="assets/class/sketch-04.jpg" alt="Class sketch"><img src="assets/class/sketch-05.jpg" alt="Class sketch"><img src="assets/class/sketch-06.jpg" alt="Class sketch"><img src="assets/class/sketch-07.jpg" alt="Class sketch">
-        <span class="rl">Models</span>
-        <img src="assets/class/model-01.jpg" alt="Class model"><img src="assets/class/model-02.jpg" alt="Class model"><img src="assets/class/model-03.jpg" alt="Class model"><img src="assets/class/model-04.jpg" alt="Class model"><img src="assets/class/model-05.jpg" alt="Class model"><img src="assets/class/model-06.jpg" alt="Class model"><img src="assets/class/model-07.jpg" alt="Class model">
-        <span class="rl">Renders</span>
-        <img src="assets/class/render-01.jpg" alt="Class render"><img src="assets/class/render-02.jpg" alt="Class render"><img src="assets/class/render-03.jpg" alt="Class render"><img src="assets/class/render-04.jpg" alt="Class render"><img src="assets/class/render-05.jpg" alt="Class render"><img src="assets/class/render-06.jpg" alt="Class render">
-        <div class="vid"><video src="assets/class/clip-glow.mp4" poster="assets/class/clip-glow.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Class test video: light moving through a ribbed shell"></video></div>
-      </div>
+      <figure>
+        <div class="grid21">
+          <span class="rl">Sketches</span>
+          <img src="assets/class/sketch-01.jpg" alt="Class sketch"><img src="assets/class/sketch-02.jpg" alt="Class sketch"><img src="assets/class/sketch-03.jpg" alt="Class sketch"><img src="assets/class/sketch-04.jpg" alt="Class sketch"><img src="assets/class/sketch-05.jpg" alt="Class sketch"><img src="assets/class/sketch-06.jpg" alt="Class sketch"><img src="assets/class/sketch-07.jpg" alt="Class sketch">
+          <span class="rl">Models</span>
+          <img src="assets/class/model-01.jpg" alt="Class model"><img src="assets/class/model-02.jpg" alt="Class model"><img src="assets/class/model-03.jpg" alt="Class model"><img src="assets/class/model-04.jpg" alt="Class model"><img src="assets/class/model-05.jpg" alt="Class model"><img src="assets/class/model-06.jpg" alt="Class model"><img src="assets/class/model-07.jpg" alt="Class model">
+          <span class="rl">Renders</span>
+          <img src="assets/class/render-01.jpg" alt="Class render"><img src="assets/class/render-02.jpg" alt="Class render"><img src="assets/class/render-03.jpg" alt="Class render"><img src="assets/class/render-04.jpg" alt="Class render"><img src="assets/class/render-05.jpg" alt="Class render"><img src="assets/class/render-06.jpg" alt="Class render">
+          <video src="assets/class/clip-glow.mp4" poster="assets/class/clip-glow.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Class test video: light moving through a ribbed shell"></video>
+        </div>
+        <figcaption>Fig. 1. Sketches, models and renders from all fourteen projects. The last tile is a video.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
 <!-- 8 -->
-<section class="slide" data-title="Folder shape">
-  <p class="tag"><b>01</b> Collect</p>
-  <h2>Name things so you can find them</h2>
+<section class="slide" data-part="Part 1 · Collect">
+  <h2>Name files so you can find them</h2>
   <div class="body">
     <div class="folder">
-<div class="tree" id="tree"><span class="d">nod/</span>
+      <figure>
+<div class="tree" id="tree">nod/
 ├── index.html          <span class="c">the page</span>
 ├── README.md           <span class="c">one paragraph about the project</span>
 └── assets/
@@ -480,162 +445,394 @@ kbd { font: 500 .9em "Geist Mono", monospace; border: 1px solid currentColor; bo
     └── code/
         └── nod.ino
 <img class="peek" id="peek" alt=""></div>
-      <ul class="rules">
-        <li><span>Lowercase, hyphens, no spaces</span><code>foam-model.jpg</code></li>
-        <li><span>Number files in the order you'll show them</span><code>03-foam.jpg</code></li>
-        <li><span>Photos about 2000 pixels wide</span><code>.jpg</code></li>
-        <li><span>Videos short and small, under 25 MB</span><code>.mp4</code></li>
-        <li><span>One paragraph on what this is</span><code>README.md</code></li>
-        <li class="small" style="display:block;border:0">Hover a file name to see what's in it.</li>
-      </ul>
+        <figcaption>Fig. 2. A repository for one project. Point at a file name to see the file.</figcaption>
+      </figure>
+      <div>
+        <ul class="rules">
+          <li><span>Lowercase, hyphens, no spaces</span><code>foam-model.jpg</code></li>
+          <li><span>Number files in the order you'll show them</span><code>03-foam.jpg</code></li>
+          <li><span>Photos about 2000 pixels wide</span><code>.jpg</code></li>
+          <li><span>Videos under 25 MB</span><code>.mp4</code></li>
+          <li><span>One paragraph on what the project is</span><code>README.md</code></li>
+        </ul>
+        <p class="two" style="margin-top:calc(var(--u)*1.6)">These names matter later. Your page points at each file by its name, so whoever writes the page has to know them exactly.</p>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- 9 -->
-<section class="slide" data-title="Upload">
-  <p class="tag"><b>01</b> Collect</p>
+<section class="slide" data-part="Part 1 · Collect">
   <h2>Upload by dragging</h2>
   <div class="body">
     <div class="steps-ui">
       <ol class="steps">
         <li><span><b>New repository.</b> Name it after your project, set it to Public, create it.</span></li>
         <li><span><b>Add file, then Upload files.</b></span></li>
-        <li><span><b>Drag in up to 100 files at a time,</b> 25 MB each at most.</span></li>
-        <li><span><b>Say what changed,</b> then Commit changes. That note is your process record.</span></li>
+        <li><span><b>Drag in your files,</b> up to 100 at a time and 25 MB each.</span></li>
+        <li><span><b>Write what changed,</b> then Commit changes. Those notes become your process record.</span></li>
       </ol>
-      <div class="ui" aria-label="Simplified drawing of the upload screen">
-        <div class="row" style="justify-content:space-between"><span class="crumbs">your-username / <b>nod</b></span><span class="btn hot">Add file ▾</span></div>
-        <div class="menu" style="align-self:flex-end"><div>Create new file</div><div class="hot">Upload files</div></div>
-        <div class="drop">Drag files here to add them to your repository
-          <div class="chips"><span>01-lamp.jpg</span><span>02-page-plan.jpg</span><span>03-foam.jpg</span><span>04-wiring.jpg</span><span>demo.mp4</span></div>
+      <figure>
+        <div class="ui">
+          <div class="row" style="justify-content:space-between"><span class="crumbs">your-username / <b>nod</b></span><span class="btn hot">Add file ▾</span></div>
+          <div class="menu" style="align-self:flex-end"><div>Create new file</div><div class="hot">Upload files</div></div>
+          <div class="drop">Drag files here to add them to your repository
+            <div class="chips"><span>01-lamp.jpg</span><span>02-page-plan.jpg</span><span>03-foam.jpg</span><span>04-wiring.jpg</span><span>demo.mp4</span></div>
+          </div>
+          <div class="lbl">Commit changes</div>
+          <div class="field hot">add sketches and foam models, week 6</div>
+          <div class="row" style="justify-content:flex-end"><span class="btn go">Commit changes</span></div>
         </div>
-        <div class="lbl">Commit changes</div>
-        <div class="field hot">add sketches and foam models, week 6</div>
-        <div class="row" style="justify-content:flex-end"><span class="btn go">Commit changes</span></div>
-      </div>
+        <figcaption>Fig. 3. The upload screen, simplified</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
 <!-- 10 -->
-<section class="slide" data-title="Addresses">
-  <p class="tag"><b>01</b> Collect</p>
-  <h2>Every file gets an address</h2>
-  <div class="body" style="display:flex;flex-direction:column">
+<section class="slide" data-part="Part 1 · Collect">
+  <h2>Every file has an address</h2>
+  <div class="body flexcol">
     <div class="addr">
       <div class="path">assets/photos/hero.jpg</div>
       <div class="arrow">↓</div>
-      <div class="url">https://<b>your-username</b>.github.io/<b>nod</b>/assets/photos/hero.jpg</div>
+      <div class="url">https://<span class="you">your-username</span>.github.io/<span class="you">nod</span>/assets/photos/hero.jpg</div>
     </div>
-    <div class="facts3">
-      <div><h3>Your page uses these paths</h3><p>So does your chatbot. Give it the file list and it will use the real names.</p></div>
-      <div><h3>Names are exact online</h3><p><code>Hero.JPG</code> and <code>hero.jpg</code> are two different files. Most broken images are this.</p></div>
-      <div><h3>History is kept</h3><p>Every commit is saved. Open History to see each version, or go back to one.</p></div>
+    <div class="defs c3">
+      <div><h3>Pages use these paths</h3><p>An image on your page is one line of HTML with the file's path in it.</p></div>
+      <div><h3>Names are exact online</h3><p><code>Hero.JPG</code> and <code>hero.jpg</code> are two different files. This causes most broken images.</p></div>
+      <div><h3>History is kept</h3><p>Every commit is saved. Open History to see an earlier version or go back to it.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 11 -->
-<section class="slide dark divider" data-title="02 Make">
-  <span class="n">02</span>
-  <h2>Make</h2>
-  <p class="lede">Turn a drawing into a landing page with your chatbot.</p>
+<section class="slide part" data-part="Part 2 · Identity">
+  <img class="part-img" src="assets/demo/identity-sheet.jpg" alt="A hand-drawn identity sheet">
+  <p class="no">Part 2</p>
+  <h2>Identity: how you and the work meet a stranger</h2>
+  <ol><li>The page as your public face</li><li>What an identity is made of</li><li>Wordmark, monogram, symbol</li><li>Specific and personal</li><li>A professional front</li></ol>
 </section>
 
 <!-- 12 -->
-<section class="slide" data-title="Drawing is the brief">
-  <p class="tag"><b>02</b> Make · example project: Nod</p>
-  <h2>Your drawing is the brief</h2>
-  <div class="body">
-    <div class="drawings">
-      <figure><img src="assets/demo/nod-sketch.jpg" alt="Pen sketch of Nod, a desk lamp with a servo in the elbow and a distance sensor in the base, with notes on how it behaves"><figcaption>Drawing 1: the object, with notes on how it behaves</figcaption></figure>
-      <figure class="page-sk"><img src="assets/demo/page-sketch.jpg" alt="Pen sketch of a project page: big title and lamp, video, why, behavior map, process strip, parts and code"><figcaption>Drawing 2: the page</figcaption></figure>
-      <div class="copy">
-        <p>Draw the page the way you draw the object: what's big, what comes first, what moves.</p>
-        <p>Write notes on the drawing. The chatbot reads them: “dark page, like night”, “make it actually nod”.</p>
-        <p>Photograph it flat, in daylight. Upload it to your repository and to the chat.</p>
+<section class="slide" data-part="Part 2 · Identity">
+  <h2>The page is your public face</h2>
+  <p class="lede">It is often the first thing a curator, an employer or an admissions reader sees of you.</p>
+  <div class="body flexcol">
+    <div class="cols c2">
+      <div class="col">
+        <h3 class="col-h">A visitor is asking</h3>
+        <ul class="plain big"><li>Who made this?</li><li>What is it?</li><li>Is it worth a closer look?</li><li>How would I reach them?</li></ul>
+      </div>
+      <div class="col">
+        <h3 class="col-h">Discuss</h3>
+        <p class="big">Think of a designer's or a studio's site you remember. What stayed with you: the work, or the way it was presented?</p>
+        <p class="big two">What should a stranger know about you after one screen?</p>
       </div>
     </div>
+    <p class="foot">Branding sounds commercial, but it describes something ordinary: being recognizable and consistent, so that separate pieces read as one person's work.</p>
   </div>
 </section>
 
 <!-- 13 -->
-<section class="slide" data-title="The prompt">
-  <p class="tag"><b>02</b> Make</p>
-  <h2>Attach the drawings, then ask</h2>
-  <div class="body">
-    <div class="prompt-wrap">
-      <div class="copy">
-        <p>Any chatbot that reads images will do. Say exactly what you want back: one file, your paths, no made-up facts.</p>
-        <p>Change the <span class="coral">coral parts</span> to your project.</p>
-        <div class="chat"><img src="assets/demo/nod-sketch.jpg" alt="Attached: object sketch"><img src="assets/demo/page-sketch.jpg" alt="Attached: page sketch"></div>
+<section class="slide" data-part="Part 2 · Identity">
+  <h2>What an identity is made of</h2>
+  <p class="lede">None of these has to be invented. The useful ones are found in your own history and in the work itself.</p>
+  <div class="body flexcol">
+    <div class="cols" style="grid-template-columns:1.2fr .8fr;gap:calc(var(--u)*4)">
+    <div class="defs c2" style="row-gap:calc(var(--u)*1.6)">
+      <div><h3>Name</h3><p>How you are credited, spelled one way everywhere.</p></div>
+      <div><h3>Mark</h3><p>A wordmark, a monogram or a symbol that stands in for the name.</p></div>
+      <div><h3>Typeface</h3><p>One family, used at a few sizes.</p></div>
+      <div><h3>Color</h3><p>One color that belongs to you or to the work, used sparingly.</p></div>
+      <div><h3>Voice</h3><p>How you write about the work: plain, dry, warm or exact.</p></div>
+      <div><h3>Images</h3><p>How you photograph and crop, with the same light and background across projects.</p></div>
+    </div>
+    <figure>
+      <div class="spec">
+        <div class="row2"><span class="k">Name</span><span style="font-size:calc(var(--u)*1.9);font-weight:500">lena ortiz</span></div>
+        <div class="row2"><span class="k">Mark</span><svg viewBox="60 0 100 100" fill="none" stroke="#16150f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><line x1="70" y1="88" x2="130" y2="88"/><line x1="92" y1="88" x2="92" y2="36"/><circle cx="92" cy="30" r="6" fill="#16150f"/><g transform="rotate(38 92 30)"><polygon points="108,22 142,8 142,52 108,38"/></g></svg></div>
+        <div class="row2"><span class="k">Typeface</span><span style="font-size:calc(var(--u)*1.9)">Aa Geist, lowercase</span></div>
+        <div class="row2"><span class="k">Color</span><span><i class="chip"></i>streetlight orange</span></div>
+        <div class="row2"><span class="k">Voice</span><span>“It gets tired before you do.”</span></div>
+        <div class="row2"><span class="k">Images</span><img src="assets/demo/nod-page-small.jpg" alt="Dark page with one warm light"></div>
       </div>
-<div class="prompt" id="p1"><button class="copy-btn" data-copy="p1">Copy</button>I've attached two drawings: my object (<span class="ph">Nod, a desk lamp that gets tired</span>) and a sketch of the project page I want.
-
-Build one file, index.html, for GitHub Pages.
-- Follow the page sketch: same sections, same order, same emphasis.
-- Use the notes on my drawings for color, mood and behavior.
-- My images are at <span class="ph">assets/sketches/01-lamp.jpg</span>. Use these exact paths.
-- No external libraries. It has to work on a phone.
-- Don't invent facts. Where you need text or images I haven't given you, leave [brackets] that say what goes there.
-- Make each section work as one slide, with a Present mode that moves between sections with the arrow keys.</div>
+      <figcaption>Fig. 4. The six parts for an invented student</figcaption>
+    </figure>
     </div>
   </div>
 </section>
 
 <!-- 14 -->
-<section class="slide" data-title="What came back">
-  <p class="tag"><b>02</b> Make</p>
-  <h2>What came back</h2>
-  <div class="body">
-    <div class="result">
-      <div class="copy">
-        <p>Made from those two drawings and that prompt.</p>
-        <p>It's live: drag the slider and the lamp bows and dims.</p>
-        <p>The [brackets] mark what only you can supply: the video, the foam model, the wiring photos, your own words.</p>
+<section class="slide" data-part="Part 2 · Identity">
+  <h2>Wordmark, monogram, symbol</h2>
+  <p class="lede">A mark is small, works in one color and comes from something true about the work.</p>
+  <div class="body flexcol">
+    <figure id="marksfig">
+      <div class="marks">
+        <div><div class="mark"><svg viewBox="0 0 200 100"><text x="100" y="72" text-anchor="middle" font-family="Geist, sans-serif" font-weight="600" font-size="78" letter-spacing="-4" fill="#16150f">Nod</text></svg></div><h3>Wordmark</h3><p>The name, set the same way every time.</p></div>
+        <div><div class="mark"><svg viewBox="0 0 200 100"><g transform="rotate(14 100 50)"><text x="100" y="78" text-anchor="middle" font-family="Geist, sans-serif" font-weight="600" font-size="84" fill="#16150f">N</text></g><line x1="62" y1="90" x2="138" y2="90" stroke="#16150f" stroke-width="3"/></svg></div><h3>Monogram</h3><p>Initials, for small places such as the browser tab. This N leans, as the lamp does.</p></div>
+        <div><div class="mark"><svg viewBox="0 0 200 100" fill="none" stroke="#16150f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><line x1="70" y1="88" x2="130" y2="88"/><line x1="92" y1="88" x2="92" y2="36"/><circle cx="92" cy="30" r="6" fill="#16150f"/><g transform="rotate(38 92 30)"><polygon points="108,22 142,8 142,52 108,38"/></g></svg></div><h3>Symbol</h3><p>A shape taken from the object, drawn simply enough to work at any size.</p></div>
       </div>
-      <div>
-        <div class="embed" id="embed"><iframe src="demo/nod/index.html" title="Nod project page, made from the two drawings" loading="lazy"></iframe></div>
-        <div class="embed-bar"><span>demo/nod/index.html</span><a href="demo/nod/index.html" target="_blank" rel="noopener">Open in a new tab ↗</a></div>
-      </div>
-    </div>
+      <figcaption>Fig. 5. Three marks for the example project, Nod</figcaption>
+    </figure>
+    <p class="foot">Many designers need no symbol. Their own name, set the same way every time, is the mark.</p>
   </div>
 </section>
 
 <!-- 15 -->
-<section class="slide" data-title="Work in rounds">
-  <p class="tag"><b>02</b> Make</p>
-  <h2>Work in rounds</h2>
-  <div class="body">
-    <div class="rounds">
-      <div class="loop">
-        <svg viewBox="-70 20 540 370" aria-label="Loop: look, ask for one change, paste into index.html, commit, refresh">
-          <circle cx="200" cy="200" r="138" fill="none" stroke="#dcd9d1" stroke-width="2"/>
-          <g fill="#e8452c"><polygon points="286.4,92.2 271.7,90.2 280.0,78.9"/><polygon points="329.2,248.8 326.6,234.3 339.9,238.6"/><polygon points="193.5,338.0 206.5,331.0 206.5,345.0"/><polygon points="66.7,236.5 77.4,246.7 64.1,251.0"/><polygon points="124.1,84.5 117.7,97.8 109.5,86.5"/></g>
-          <g font-family="Geist, sans-serif" font-size="17" font-weight="600" fill="#16150f" text-anchor="middle">
-            <circle cx="200" cy="62" r="7" fill="#e8452c"/><text x="200" y="40">Look</text>
-            <circle cx="331" cy="157" r="7" fill="#16150f"/><text x="352" y="152" text-anchor="start">Ask for</text><text x="352" y="174" text-anchor="start" font-weight="400" fill="#4b4a44">one change</text>
-            <circle cx="281" cy="312" r="7" fill="#16150f"/><text x="300" y="345" text-anchor="start">Paste into</text><text x="300" y="365" text-anchor="start" font-family="Geist Mono, monospace" font-size="14" font-weight="400" fill="#4b4a44">index.html</text>
-            <circle cx="119" cy="312" r="7" fill="#16150f"/><text x="100" y="345" text-anchor="end">Commit</text>
-            <circle cx="69" cy="157" r="7" fill="#16150f"/><text x="50" y="162" text-anchor="end">Refresh</text>
-          </g>
-        </svg>
+<section class="slide" data-part="Part 2 · Identity">
+  <h2>Specific and personal is what people remember</h2>
+  <div class="body flexcol">
+    <div class="cols c2">
+      <div class="col">
+        <h3 class="col-h">Could be anyone</h3>
+        <p class="quote weak">“A passionate designer exploring innovative solutions where technology meets everyday life.”</p>
       </div>
-      <div class="asks">
-        <div class="q">Make the lamp twice as big, like my sketch.</div>
-        <div class="q">Add my video: assets/video/demo.mp4, muted, looping.</div>
-        <div class="q">On a phone the parts list runs off the edge. Fix it.</div>
-        <div class="q">Put [brackets] back wherever you wrote text for me.</div>
-        <p class="tip">To edit a file without leaving the browser, press the <kbd>.</kbd> key on your repository page. GitHub opens an editor.</p>
+      <div class="col">
+        <h3 class="col-h">Could only be one person</h3>
+        <p class="quote">“I make household objects that behave badly on purpose. Nod is a lamp that falls asleep at its desk. I learned to solder fixing radios with my grandfather.”</p>
+      </div>
+    </div>
+    <figure>
+      <div class="screens">
+        <div class="scr generic"><b>Welcome to my portfolio</b><span>Designer and creative thinker</span><div class="g3"><i></i><i></i><i></i></div></div>
+        <div class="scr"><img src="assets/demo/nod-page.jpg" alt="The Nod page: a dark screen with one lamp"></div>
+      </div>
+      <figcaption>Fig. 6. The same two statements as first screens</figcaption>
+    </figure>
+    <p class="foot">Both statements are invented examples. Discuss: which would you remember tomorrow, and which facts about you belong in the second kind of sentence?</p>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-part="Part 2 · Identity">
+  <h2>A professional front</h2>
+  <div class="body">
+    <ul class="checks">
+      <li><i class="box"></i><div><b>Your name, as you want it credited</b><span>Spelled the same on the page, on your CV and in your file names.</span></div></li>
+      <li><i class="box"></i><div><b>One sentence on what you make</b><span>A visitor knows what they are looking at before the pictures load.</span></div></li>
+      <li><i class="box"></i><div><b>The strongest image first</b><span>One picture, large. Process comes after it.</span></div></li>
+      <li><i class="box"></i><div><b>Dates, roles and credits</b><span>What you did, when, with whom and with which tools.</span></div></li>
+      <li><i class="box"></i><div><b>A way to reach you</b><span>Only one you are comfortable making public, such as a portfolio link.</span></div></li>
+      <li><i class="box"></i><div><b>One look across everything</b><span>The same type and color on the page, the slides and the CV.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide part" data-part="Part 3 · Build">
+  <img class="part-img" src="assets/demo/page-sketch.jpg" alt="A page planned on paper">
+  <p class="no">Part 3</p>
+  <h2>Build: a project page, planned with a drawing</h2>
+  <ol><li>Two ways to build it</li><li>The drawing</li><li>By hand, from the starter page</li><li>With the Gemini Assistant</li><li>Putting the file on GitHub and turning on Pages</li></ol>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-part="Part 3 · Build">
+  <h2>Two ways to build the page</h2>
+  <div class="body flexcol">
+    <div class="cols c2">
+      <div class="col">
+        <h3 class="col-h">By hand</h3>
+        <p class="big">Copy the class starter page into your repository. Change the words and the image paths in GitHub's editor.</p>
+        <p class="two">You see how a page is put together, and every line is yours. It is slower at first.</p>
+      </div>
+      <div class="col">
+        <h3 class="col-h">With the Gemini Assistant</h3>
+        <p class="big">Give it your drawing and your list of files. It writes <code>index.html</code>, and you paste that into GitHub.</p>
+        <p class="two">You get a first version sooner. You still check every word and every path.</p>
+      </div>
+    </div>
+    <p class="foot">Both need the same folder, the same file names and the same last step: one <code>index.html</code> in your repository. You can also mix them.</p>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-part="Part 3 · Build">
+  <h2>Start with a drawing</h2>
+  <div class="body">
+    <div class="drawings">
+      <figure><img src="assets/demo/nod-sketch.jpg" alt="Pen sketch of Nod, a desk lamp with a servo in the elbow and a distance sensor in the base, with notes on how it behaves"><figcaption>Fig. 7. Example project, Nod: the object and how it behaves</figcaption></figure>
+      <figure class="page-sk"><img src="assets/demo/page-sketch.jpg" alt="Pen sketch of a project page: big title and lamp, video, why, behavior map, process strip, parts and code"><figcaption>Fig. 8. The page, planned on paper</figcaption></figure>
+      <div class="copy">
+        <p>Plan the page the way you plan an object. Decide what is biggest, what comes first and what moves.</p>
+        <p>Write notes on it: “dark page, like night”, “make it actually nod”.</p>
+        <p>The drawing is the plan whichever way you build. By hand, you work from it. With the Gemini Assistant, you attach a photo of it.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 16 -->
-<section class="slide" data-title="Turn on Pages">
-  <p class="tag"><b>02</b> Make</p>
+<!-- 20 -->
+<section class="slide" data-part="Part 3 · Build · By hand">
+  <h2>By hand: edit the starter page</h2>
+  <div class="body">
+    <div class="w-code">
+      <div>
+        <ol class="steps">
+          <li><span>Open the <a href="starter/" target="_blank" rel="noopener">starter page</a> and copy its file from this lecture's repository.</span></li>
+          <li><span>Change the text between the tags.</span></li>
+          <li><span>Point each image at one of your files.</span></li>
+          <li><span>To add a part, copy a whole <code>section</code> block.</span></li>
+        </ol>
+        <p class="two" style="margin-top:calc(var(--u)*1.6)">The file has a comment at each place to change. Text sits between tags, and an image is one line with a path.</p>
+      </div>
+      <figure>
+<div class="code"><span class="c">&lt;!-- 3. CHANGE THIS: your project name and your proposition --&gt;</span>
+&lt;h1&gt;<span class="you">Nod</span>&lt;/h1&gt;
+&lt;p class="lede"&gt;<span class="you">A desk lamp that gets tired before you do.</span>&lt;/p&gt;
+
+<span class="c">&lt;!-- 4. CHANGE THIS: the path to your own image --&gt;</span>
+&lt;img src="<span class="you">assets/sketches/01-lamp.jpg</span>"
+     alt="<span class="you">Pen sketch of a desk lamp</span>"&gt;</div>
+        <figcaption>Fig. 9. Lines from the starter page. The colored parts are the ones you change.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 21 -->
+<section class="slide" data-part="Part 3 · Build · With the Gemini Assistant">
+  <h2>With the Gemini Assistant: you carry the files</h2>
+  <p class="lede">On a free account, the Gemini Assistant can't open or change your GitHub repository.</p>
+  <div class="body">
+    <div class="cols c3">
+      <div class="col">
+        <h3 class="col-h">It can</h3>
+        <ul class="plain"><li>Read a photo of your drawing</li><li>Read a list of files you paste in</li><li>Write a complete <code>index.html</code></li><li>Rewrite it when you ask for a change</li></ul>
+      </div>
+      <div class="col">
+        <h3 class="col-h">It can't</h3>
+        <ul class="plain"><li>See what is in your repository</li><li>Upload or save anything there</li><li>Check that an image exists or loads</li></ul>
+      </div>
+      <div class="col">
+        <h3 class="col-h">So you do this</h3>
+        <ol class="plain"><li>Build the folder and name the files first</li><li>Paste the file list into the chat</li><li>Ask for the complete file every time</li><li>Copy it into GitHub yourself</li></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 22 -->
+<section class="slide" data-part="Part 3 · Build · With the Gemini Assistant">
+  <h2>Attach the drawings and list your files</h2>
+  <div class="body">
+    <div class="w-code">
+      <div>
+        <p>Copy the file names from your repository page, one per line. The Gemini Assistant then uses names that exist.</p>
+        <p class="two" style="margin-top:calc(var(--u)*1.1)">Change the <span class="you">colored parts</span> to your project.</p>
+        <div class="thumbs"><img src="assets/demo/nod-sketch.jpg" alt="Attached: object sketch"><img src="assets/demo/page-sketch.jpg" alt="Attached: page sketch"></div>
+      </div>
+      <figure>
+<div class="code has-copy" id="p1"><button class="copy-btn" data-copy="p1">Copy</button>I've attached two drawings: my object (<span class="you">Nod, a desk lamp that gets tired</span>) and a sketch of the project page I want.
+
+You can't open my GitHub repository, so here is every file in it:
+<span class="you">index.html
+assets/sketches/01-lamp.jpg
+assets/sketches/02-page-plan.jpg
+assets/video/demo.mp4</span>
+
+Write one complete index.html for GitHub Pages that I can copy and paste.
+- Follow the page sketch: same sections, same order.
+- Use only the files listed, with these exact paths.
+- No external libraries. It has to work on a phone.
+- Don't invent facts. Where you need text or images I haven't given you, leave [brackets] that say what goes there.
+- When I ask for a change, send the complete file again.</div>
+        <figcaption>Fig. 10. A prompt to copy</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 23 -->
+<section class="slide" data-part="Part 3 · Build">
+  <h2>A finished page</h2>
+  <div class="body">
+    <div class="result">
+      <div class="col">
+        <p>A project page for Nod, built from the two drawings. Drag the slider: the lamp bows and dims.</p>
+        <p class="two">The [brackets] mark what only the student has: the video, the foam model, the wiring photos and the final wording.</p>
+        <p class="two">The starter page has the same sections without the animation.</p>
+      </div>
+      <figure>
+        <div class="embed" id="embed"><iframe src="demo/nod/index.html" title="Nod project page" loading="lazy"></iframe></div>
+        <figcaption class="split"><span>Fig. 11. The page, running live</span><a href="demo/nod/index.html" target="_blank" rel="noopener">Open in a new tab</a></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 24 -->
+<section class="slide" data-part="Part 3 · Build">
+  <h2>Put the file on GitHub</h2>
+  <p class="lede">This step is the same for both routes.</p>
+  <div class="body">
+    <div class="steps-ui">
+      <div>
+        <h3 class="col-h">The first time</h3>
+        <ol class="steps">
+          <li><span><b>Add file, then Create new file.</b> Name it <code>index.html</code>.</span></li>
+          <li><span><b>Paste the whole file</b> and Commit changes.</span></li>
+        </ol>
+        <h3 class="col-h" style="margin-top:calc(var(--u)*1.2)">Every change after that</h3>
+        <ol class="steps">
+          <li><span><b>Open index.html</b> and click the pencil.</span></li>
+          <li><span><b>Type your change,</b> or select all and paste a new complete file.</span></li>
+          <li><span><b>Commit changes</b> with a note.</span></li>
+        </ol>
+      </div>
+      <figure>
+        <div class="ui">
+          <div class="row" style="justify-content:space-between"><span class="crumbs">nod / <b>index.html</b></span><span class="btn hot">✎ Edit</span></div>
+          <div class="editor">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;title&gt;Nod&lt;/title&gt;
+  ...</div>
+          <div class="row" style="justify-content:flex-end"><span class="btn go">Commit changes</span></div>
+        </div>
+        <figcaption>Fig. 12. A file open in GitHub's editor, simplified</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 25 -->
+<section class="slide" data-part="Part 3 · Build">
+  <h2>Work in small rounds</h2>
+  <div class="body">
+    <div class="rounds">
+      <figure class="loop">
+        <svg viewBox="-60 20 520 360" aria-label="Loop: look, change one thing, commit, refresh">
+          <circle cx="200" cy="200" r="138" fill="none" stroke="rgba(22,21,15,.22)" stroke-width="1.5"/>
+          <g fill="#6e6c64"><polygon points="302.2,107.0 288.0,102.8 297.9,92.9"/><polygon points="293.0,302.2 297.2,288.0 307.1,297.9"/><polygon points="97.8,293.0 112.0,297.2 102.1,307.1"/><polygon points="107.0,97.8 102.8,112.0 92.9,102.1"/></g>
+          <g font-family="Geist, sans-serif" font-size="17" font-weight="500" fill="#16150f">
+            <circle cx="200" cy="62" r="6"/><text x="200" y="42" text-anchor="middle">Look</text>
+            <circle cx="338" cy="200" r="6"/><text x="354" y="196">Change</text><text x="354" y="217" font-weight="400" fill="#4b4a44">one thing</text>
+            <circle cx="200" cy="338" r="6"/><text x="200" y="368" text-anchor="middle">Commit</text>
+            <circle cx="62" cy="200" r="6"/><text x="46" y="206" text-anchor="end">Refresh</text>
+          </g>
+        </svg>
+        <figcaption>Fig. 13. One change per round</figcaption>
+      </figure>
+      <div class="cols c2">
+        <div>
+          <h3 class="col-h">By hand</h3>
+          <ul class="asks"><li>Rewrite the headline.</li><li>Swap <code>01-lamp.jpg</code> for <code>hero.jpg</code>.</li><li>Copy a section block to add the wiring photos.</li></ul>
+        </div>
+        <div>
+          <h3 class="col-h">With the Gemini Assistant</h3>
+          <ul class="asks"><li>“Make the lamp twice as big, like my sketch. Send the complete file.”</li><li>“Add my video, assets/video/demo.mp4, muted and looping.”</li><li>“On a phone the parts list runs off the edge. Fix it.”</li></ul>
+        </div>
+        <p class="small" style="grid-column:1/-1">For a larger editor, press the <kbd>.</kbd> key on your repository page.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 26 -->
+<section class="slide" data-part="Part 3 · Build">
   <h2>Turn on Pages</h2>
   <div class="body">
     <div class="steps-ui">
@@ -643,53 +840,55 @@ Build one file, index.html, for GitHub Pages.
         <li><span><b>Settings,</b> then <b>Pages</b> in the left column.</span></li>
         <li><span><b>Source:</b> Deploy from a branch.</span></li>
         <li><span><b>Branch:</b> main, folder / (root). Save.</span></li>
-        <li><span><b>Wait a minute or two,</b> refresh, and the address appears at the top.</span></li>
+        <li><span><b>Wait a minute or two</b> and refresh. The address appears at the top.</span></li>
       </ol>
-      <div class="ui" aria-label="Simplified drawing of the Pages settings">
-        <div class="row" style="gap:calc(var(--u)*1.6)"><span class="crumbs">Code</span><span class="crumbs">Issues</span><span class="crumbs">Actions</span><span class="crumbs" style="color:var(--coral);font-weight:600">Settings</span></div>
-        <div class="side">
-          <nav><span>General</span><span>Collaborators</span><span>Branches</span><span class="hot">Pages</span></nav>
-          <div style="display:flex;flex-direction:column;gap:calc(var(--u)*1)">
-            <b style="font-size:calc(var(--u)*1.3)">Build and deployment</b>
-            <div class="lbl">Source</div>
-            <div class="row"><span class="btn hot">Deploy from a branch ▾</span></div>
-            <div class="lbl">Branch</div>
-            <div class="row"><span class="btn hot">main ▾</span><span class="btn hot">/ (root) ▾</span><span class="btn go">Save</span></div>
+      <figure>
+        <div class="ui">
+          <div class="row" style="gap:calc(var(--u)*1.6)"><span class="crumbs">Code</span><span class="crumbs">Issues</span><span class="crumbs">Actions</span><span class="crumbs you">Settings</span></div>
+          <div class="side">
+            <nav><span>General</span><span>Collaborators</span><span>Branches</span><span class="hot">Pages</span></nav>
+            <div style="display:flex;flex-direction:column;gap:calc(var(--u)*1)">
+              <span style="font-size:calc(var(--u)*1.3);font-weight:500">Build and deployment</span>
+              <div class="lbl">Source</div>
+              <div class="row"><span class="btn hot">Deploy from a branch ▾</span></div>
+              <div class="lbl">Branch</div>
+              <div class="row"><span class="btn hot">main ▾</span><span class="btn hot">/ (root) ▾</span><span class="btn go">Save</span></div>
+            </div>
           </div>
+          <div class="live-line">Your site is live at https://your-username.github.io/nod/</div>
         </div>
-        <div class="live-line">Your site is live at https://your-username.github.io/nod/</div>
-      </div>
+        <figcaption>Fig. 14. The Pages settings, simplified</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- 17 -->
-<section class="slide" data-title="Before it's public">
-  <p class="tag"><b>02</b> Make</p>
+<!-- 27 -->
+<section class="slide" data-part="Part 3 · Build">
   <h2>Before it goes public</h2>
   <div class="body">
     <ul class="checks">
-      <li><i class="box"></i><div><b>You write the words</b><span>The chatbot drafts. You decide what's true, and you rewrite it in your voice.</span></div></li>
-      <li><i class="box"></i><div><b>Leave out your private details</b><span>No student ID, email or phone number. The page is public.</span></div></li>
-      <li><i class="box"></i><div><b>Credit what you used</b><span>Name the AI tools, the code you borrowed and the people who helped.</span></div></li>
-      <li><i class="box"></i><div><b>Only post what you can share</b><span>Your own photos and drawings, or work you have permission to show.</span></div></li>
-      <li><i class="box"></i><div><b>Open it on your phone</b><span>Check every picture loads and every video plays before you send the link.</span></div></li>
-      <li><i class="box"></i><div><b>Label what isn't real yet</b><span>An animation or render is fine. Say that's what it is.</span></div></li>
+      <li><i class="box"></i><div><b>The words are yours</b><span>Whether you typed the page or the Gemini Assistant drafted it, you decide what is true and how it is said.</span></div></li>
+      <li><i class="box"></i><div><b>Leave out private details</b><span>No student ID, home address or phone number. Anyone can open the page.</span></div></li>
+      <li><i class="box"></i><div><b>Credit what you used</b><span>Borrowed code, the starter page, people who helped and any AI tools.</span></div></li>
+      <li><i class="box"></i><div><b>Post only what you can share</b><span>Your own photos and drawings, or work you have permission to show.</span></div></li>
+      <li><i class="box"></i><div><b>Open it on your phone</b><span>Check that every picture loads and every video plays.</span></div></li>
+      <li><i class="box"></i><div><b>Label what isn't real yet</b><span>An animation or a render is fine if the caption says so.</span></div></li>
     </ul>
   </div>
 </section>
 
-<!-- 18 -->
-<section class="slide dark divider" data-title="03 Present">
-  <span class="n">03</span>
-  <h2>Present</h2>
-  <p class="lede">Turn the term into an HTML presentation.</p>
+<!-- 28 -->
+<section class="slide part" data-part="Part 4 · Present">
+  <img class="part-img" src="assets/demo/nod-page-small.jpg" alt="A finished project page">
+  <p class="no">Part 4</p>
+  <h2>Present: the term's work as an HTML presentation</h2>
+  <ol><li>The folder sets the order</li><li>Making the page present</li><li>Slides compared with a page</li></ol>
 </section>
 
-<!-- 19 -->
-<section class="slide" data-title="Folder to slides">
-  <p class="tag"><b>03</b> Present</p>
-  <h2>Your folder is already the outline</h2>
+<!-- 29 -->
+<section class="slide" data-part="Part 4 · Present">
+  <h2>The folder sets the order</h2>
   <div class="body">
     <div class="f2s">
 <div class="files">01-question.md
@@ -700,130 +899,234 @@ Build one file, index.html, for GitHub Pages.
 06-demo.mp4
 <span class="c">notes.md</span></div>
       <div class="to">→</div>
-      <div>
+      <figure>
         <div class="frames">
-          <div class="frame q"><span class="no" style="color:#86847c">01</span>What if a lamp got tired before you did?</div>
+          <div class="frame q"><span class="no">01</span>What if a lamp got tired before you did?</div>
           <div class="frame"><span class="no">02</span><img src="assets/demo/nod-sketch.jpg" alt=""></div>
           <div class="frame"><span class="no">03</span><img src="assets/demo/page-sketch.jpg" alt="" style="object-position:center 25%"></div>
           <div class="frame slotf"><span class="no">04</span>[foam model]</div>
-          <div class="frame map"><span class="no">05</span><span>SENSE</span>→<span>INTERPRET</span>→<span>ACT</span></div>
-          <div class="frame lamp"><span class="no" style="color:#86847c">06</span>
+          <div class="frame map"><span class="no">05</span><span>Sense</span>→<span>Interpret</span>→<span>Act</span></div>
+          <div class="frame lamp"><span class="no">06</span>
             <svg viewBox="0 0 160 90" width="100%" height="100%"><defs><linearGradient id="mb" x1="0" x2="1"><stop offset="0" stop-color="#ffd4a3" stop-opacity=".8"/><stop offset="1" stop-color="#ff9a4a" stop-opacity="0"/></linearGradient></defs><line x1="20" y1="76" x2="140" y2="76" stroke="#3a352c"/><rect x="44" y="66" width="40" height="10" rx="2" fill="#26231d"/><rect x="64" y="34" width="3" height="33" fill="#2b2822"/><g transform="rotate(40 65.5 32)"><polygon points="84,27 130,10 130,55 84,37" fill="url(#mb)"/><polygon points="70,28 84,22 84,42 70,36" fill="#2f2b24"/></g><circle cx="65.5" cy="32" r="4" fill="#26231d" stroke="#5a5347"/></svg>
           </div>
         </div>
-        <p class="frame-cap">One file, one idea, one screen. Captions come from notes.md, in your words.</p>
-      </div>
+        <figcaption>Fig. 15. Numbered files become screens in the same order. Captions come from notes.md, in your words.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- 20 -->
-<section class="slide" data-title="Ask for a presentation">
-  <p class="tag"><b>03</b> Present</p>
-  <h2>Ask for a presentation</h2>
-  <div class="body">
-    <div class="prompt-wrap">
-      <div class="copy">
-        <p>Paste your file list and your notes. The chatbot never has to guess a name.</p>
-        <p>To present: open your link, press <kbd>F</kbd> for full screen, move with the arrow keys.</p>
-        <p>Test it on the classroom projector before the review.</p>
+<!-- 30 -->
+<section class="slide" data-part="Part 4 · Present">
+  <h2>Make the page present</h2>
+  <div class="body flexcol">
+    <div class="w-code" style="height:auto">
+      <div>
+        <h3 class="col-h">By hand</h3>
+        <ol class="steps">
+          <li><span>The starter page already presents. Each <code>section</code> is one screen.</span></li>
+          <li><span>Put the sections in the order of your numbered files.</span></li>
+          <li><span>Press <kbd>P</kbd>, then use the arrow keys.</span></li>
+        </ol>
       </div>
-<div class="prompt" id="p2"><button class="copy-btn" data-copy="p2">Copy</button>Here is the file list of my repository and my notes.md.
-<span class="ph">[paste the file list]</span>
-<span class="ph">[paste notes.md]</span>
+      <figure>
+        <h3 class="col-h">With the Gemini Assistant</h3>
+<div class="code has-copy" id="p2"><button class="copy-btn" data-copy="p2">Copy</button>Here is my current index.html, every file in my repository, and my notes.
+<span class="you">[paste index.html]
+[paste the file list]
+[paste notes.md]</span>
 
-Turn my index.html into a presentation.
+Turn the page into a presentation and send back the complete file.
 - One section per file, in this order, each filling the screen.
 - Arrow keys move forward and back. F goes full screen.
-- Captions come from notes.md, word for word.
+- Captions come from my notes, word for word.
 - Videos play muted and loop.
-- On a phone it should still read as one normal page.
-- Keep my layout and colors. Don't add new text.</div>
+- On a phone it still reads as one normal page.</div>
+        <figcaption>Fig. 16. A prompt to copy</figcaption>
+      </figure>
     </div>
+    <p class="foot">To present, open your link, go full screen and use the arrow keys. Test it on the classroom projector before the review.</p>
   </div>
 </section>
 
-<!-- 21 -->
-<section class="slide" data-title="Slides vs a page">
-  <p class="tag"><b>03</b> Present</p>
-  <h2>Slides or a page?</h2>
-  <div class="body" style="display:flex;flex-direction:column">
-    <table class="compare">
+<!-- 31 -->
+<section class="slide" data-part="Part 4 · Present">
+  <h2>Slides compared with a page</h2>
+  <div class="body flexcol">
+    <table style="font-size:calc(var(--u)*1.38)">
       <thead><tr><th></th><th>Slide deck</th><th>HTML page</th></tr></thead>
       <tbody>
         <tr><th>What you share</th><td>A file</td><td>A link</td></tr>
         <tr><th>Opens on</th><td>PowerPoint, Keynote, Google Slides</td><td>Any browser, any phone</td></tr>
         <tr><th>Video</th><td>Embedded, and can break on another computer</td><td>Plays in the page</td></tr>
-        <tr><th>Interaction</th><td>Click to the next slide</td><td>Sliders, 3D, live demos, copy buttons</td></tr>
+        <tr><th>Interaction</th><td>Click to the next slide</td><td>Sliders, 3D models, live demos</td></tr>
         <tr><th>Speaker notes</th><td>Built in</td><td>Possible, but you build them</td></tr>
-        <tr><th>Changing the layout</th><td>Drag boxes by hand</td><td>Ask in words, or edit the code</td></tr>
+        <tr><th>Changing the layout</th><td>Drag boxes</td><td>Edit the file, by hand or with the Gemini Assistant</td></tr>
         <tr><th>After the review</th><td>Sits in a folder</td><td>Stays online as your portfolio</td></tr>
       </tbody>
     </table>
-    <p class="honest">Slides are quicker for a one-off. A page takes an hour to set up, then keeps working for you after the class ends.</p>
+    <p class="foot">Slides are quicker for a single talk. A page takes about an hour to set up the first time and stays useful after the class ends.</p>
   </div>
 </section>
 
-<!-- 22 -->
-<section class="slide" data-title="More on GitHub">
-  <p class="tag">Beyond this class</p>
-  <h2>More you can do there</h2>
+<!-- 32 -->
+<section class="slide" data-part="Beyond this class">
+  <h2>Other uses for GitHub</h2>
   <div class="body">
-    <div class="more">
-      <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 4 6 4 9s-1 6-4 9c-3-3-4-6-4-9s1-6 4-9z"/></svg><h3>A portfolio site</h3><p>A repository named <code>your-username.github.io</code> becomes your home page. Link each project from it.</p></div>
-      <div><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><h3>3D models</h3><p>Upload an <code>.stl</code> and GitHub shows it in 3D. Spin it and zoom right in the repository.</p></div>
-      <div><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg><h3>Files people can read</h3><p>PDFs and images open in the browser. Send one link instead of an attachment.</p></div>
-      <div><svg viewBox="0 0 24 24"><path d="M4 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a3 3 0 0 0-3 3"/><path d="M20 5v13h-7"/></svg><h3>README</h3><p>The first thing a visitor reads. Treat it as your project statement.</p></div>
-      <div><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9l2 2 4-4M8 15h8"/></svg><h3>Issues</h3><p>A to-do list attached to the project. One issue per thing that still needs fixing.</p></div>
-      <div><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6 7v2a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7M12 12v5"/></svg><h3>Fork</h3><p>Copy someone's public project, a starter page or a classmate's layout, and make it yours.</p></div>
+    <div class="defs c3" style="row-gap:calc(var(--u)*3)">
+      <div><h3>A portfolio site</h3><p>A repository named <code>your-username.github.io</code> becomes your home page. Link each project from it.</p></div>
+      <div><h3>3D models</h3><p>Upload an <code>.stl</code> file and GitHub displays it in 3D, so a visitor can turn and zoom it.</p></div>
+      <div><h3>Files people can read</h3><p>PDFs and images open in the browser. Send a link in place of an attachment.</p></div>
+      <div><h3>README</h3><p>The first thing a visitor reads. Use it for your project statement.</p></div>
+      <div><h3>Issues</h3><p>A to-do list attached to the project, with one issue per thing that needs fixing.</p></div>
+      <div><h3>Fork</h3><p>Your own copy of someone's public project, such as the starter page, to change as you like.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 23 -->
-<section class="slide" data-title="Next 30 minutes">
-  <p class="tag">Studio time</p>
-  <h2>The next 30 minutes</h2>
+<!-- 32b -->
+<section class="slide" data-part="Beyond this class">
+  <h2>A place to find tools</h2>
+  <p class="lede">People publish add-ons, libraries and extensions for the software you already use as public repositories. Reading and installing them is free.</p>
+  <div class="body flexcol">
+    <div class="cols c2">
+      <div class="col">
+        <h3 class="col-h">Two that touched this class</h3>
+        <p><span class="mono">rough-stuff/rough</span><br><span class="two">A small library that draws shapes with a hand-sketched line. The two example drawings in this lecture were made with it.</span></p>
+        <p><span class="mono">ahujasid/blender-mcp</span><br><span class="two">A connector that lets an AI assistant operate Blender, the free 3D program used for renders.</span></p>
+      </div>
+      <div class="col">
+        <h3 class="col-h">How to look</h3>
+        <ul class="plain"><li>Search GitHub for the software you use plus what you wish it did.</li><li>Read the README first. It says what the tool does and how to install it.</li><li>Check when it was last updated and what its license allows.</li><li>Try it on a copy of your work before you rely on it.</li></ul>
+      </div>
+    </div>
+    <p class="foot">Knowing your way around GitHub is a skill of its own. The more familiar it becomes, the more of these you will find and judge for yourself.</p>
+  </div>
+</section>
+
+<!-- 33 -->
+<section class="slide part" data-part="Workshop">
+  <img class="part-img" src="assets/demo/inventory.jpg" alt="A handwritten inventory">
+  <p class="no">Workshop · optional, in class, on paper, about 45 minutes</p>
+  <h2>An identity for your project page</h2>
+  <ol><li>An inventory of you · 10 minutes</li><li>Name, mark, color and type · 15 minutes</li><li>Draw the page · 15 minutes</li><li>Pin up · 5 minutes</li></ol>
+</section>
+
+<!-- 34 -->
+<section class="slide" data-part="Workshop">
+  <h2>Step 1. An inventory of you</h2>
+  <p class="lede" style="max-width:70ch">Ten minutes, writing fast. Give specific answers: a street, a tool, a year. The inventory is private, and you decide later which parts go on the page.</p>
+  <div class="body flexcol">
+    <div class="cols" style="grid-template-columns:1fr 1fr .6fr;font-size:calc(var(--u)*1.42)">
+      <div class="col">
+        <h3 class="col-h">About you</h3>
+        <ul class="plain"><li>Where did you grow up, and what did that place look like?</li><li>What did you make before you came to this school?</li><li>Which material or tool do you reach for first?</li><li>What object have you kept for years, and why?</li><li>What do friends ask you to fix or make?</li><li>Which languages, scripts or alphabets are yours?</li></ul>
+      </div>
+      <div class="col">
+        <h3 class="col-h">About this project</h3>
+        <ul class="plain"><li>What does your object want?</li><li>What would it never do?</li><li>Which words did someone use about it in crit?</li><li>What color is it in your head, and where does that color come from?</li><li>What should a visitor feel on the first screen?</li></ul>
+      </div>
+      <figure class="sheet"><img src="assets/demo/inventory.jpg" alt="A handwritten inventory with short, specific answers"><figcaption>Fig. 17. An example inventory</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 35 -->
+<section class="slide" data-part="Workshop">
+  <h2>Step 2. Name, mark, color and type</h2>
+  <p class="lede">Fifteen minutes, one sheet. Take every choice from your inventory.</p>
+  <div class="body flexcol">
+    <div class="cols" style="grid-template-columns:1fr 1fr;gap:calc(var(--u)*3)">
+      <ol class="steps">
+        <li><span>Write your name ten ways: in full, as initials, in lowercase, by hand, next to the project's name.</span></li>
+        <li><span>Draw three marks: a wordmark, a monogram and a symbol taken from your object.</span></li>
+        <li><span>Choose one color and write down where it comes from.</span></li>
+        <li><span>Draw five letters in the kind of type that fits: narrow or wide, sharp or soft.</span></li>
+        <li><span>Finish the sentence “I make ___ that ___.”</span></li>
+      </ol>
+      <figure><img src="assets/demo/identity-sheet.jpg" alt="A hand-drawn identity sheet: a name written ten ways, three marks, one color, five letters and a sentence" style="border:1px solid var(--line);border-radius:var(--r);max-height:calc(var(--u)*25);width:auto"><figcaption>Fig. 18. An example identity sheet</figcaption></figure>
+    </div>
+    <p class="foot">Test each choice. Could it belong to someone else in this room? Does it read at the size of a browser tab? Does it work in one color?</p>
+  </div>
+</section>
+
+<!-- 36 -->
+<section class="slide" data-part="Workshop">
+  <h2>Step 3. Draw the page</h2>
+  <p class="lede">Fifteen minutes, one sheet, upright.</p>
+  <div class="body flexcol">
+    <div class="cols" style="grid-template-columns:1.25fr .75fr;gap:calc(var(--u)*4)">
+      <ol class="steps">
+        <li><span>Place your name or mark first.</span></li>
+        <li><span>Draw the first screen: your sentence and your strongest image.</span></li>
+        <li><span>Add the other sections in the order a visitor should meet them.</span></li>
+        <li><span>Write margin notes for color, mood and anything that moves.</span></li>
+        <li><span>Photograph it flat, name it <code>02-page-plan.jpg</code> and upload it to <code>assets/sketches</code>.</span></li>
+      </ol>
+      <figure class="sheet"><img src="assets/demo/page-sketch.jpg" alt="A page drawing with margin notes"><figcaption>Fig. 19. A page drawing with margin notes</figcaption></figure>
+    </div>
+    <p class="foot">Pin up for five minutes. Ask one question of each sheet: whose page is this?</p>
+  </div>
+</section>
+
+<!-- 37 -->
+<section class="slide" data-part="Workshop">
+  <h2>Then put it online</h2>
   <div class="body">
     <ul class="checks todo" id="todo">
-      <li><i class="box"></i><div><b>Make a free account</b><span>github.com. Choose a username you'd put on a portfolio.</span></div></li>
+      <li><i class="box"></i><div><b>Make a free account</b><span>At github.com. Choose a username you'd put on a portfolio.</span></div></li>
       <li><i class="box"></i><div><b>Create a public repository</b><span>Named after your project, lowercase with hyphens.</span></div></li>
-      <li><i class="box"></i><div><b>Upload ten files</b><span>Into assets/, named and numbered. Commit with a note.</span></div></li>
-      <li><i class="box"></i><div><b>Draw your page and prompt</b><span>Photograph the sketch, attach it, paste the prompt, save index.html.</span></div></li>
+      <li><i class="box"></i><div><b>Upload ten files</b><span>Into assets, named and numbered, with your page drawing among them.</span></div></li>
+      <li><i class="box"></i><div><b>Add index.html</b><span>Edit the starter page by hand, or paste in a page the Gemini Assistant wrote from your drawing and file list.</span></div></li>
       <li><i class="box"></i><div><b>Turn on Pages</b><span>Settings, Pages, main, Save.</span></div></li>
       <li><i class="box"></i><div><b>Post your link</b><span>In the class channel, so we can open everyone's page.</span></div></li>
     </ul>
   </div>
 </section>
 
-<!-- 24 -->
-<section class="slide dark close" data-title="Close">
-  <p class="tag">DESOB 3022 · Final class</p>
-  <h2>Publish the work.<br><span>Keep the link.</span></h2>
-  <p class="here">This lecture: <b data-here>this page's address</b></p>
-  <p class="lede" style="margin-top:calc(var(--u)*2.4)">Questions?</p>
+<!-- 38 -->
+<section class="slide" data-part="">
+  <h2 style="margin-top:calc(var(--u)*4)">Questions</h2>
+  <div class="body">
+    <ul class="links">
+      <li><span>This lecture</span><a data-here data-href href="#">this page's address</a></li>
+      <li><span>Workshop worksheet</span><a href="workshop/" data-abs="workshop/">workshop/</a></li>
+      <li><span>Starter page</span><a href="starter/" data-abs="starter/">starter/</a></li>
+      <li><span>Example page</span><a href="demo/nod/" data-abs="demo/nod/">demo/nod/</a></li>
+      <li><span>All of the files</span><a href="https://github.com/Benergy80/desob-github-lecture">github.com/Benergy80/desob-github-lecture</a></li>
+      <li><span>GitHub's own guide</span><a href="https://docs.github.com/en/pages">docs.github.com/en/pages</a></li>
+    </ul>
+  </div>
 </section>
 
 </main>
-
-<div class="hint" id="hint">Use <kbd>←</kbd> <kbd>→</kbd> to move · <kbd>F</kbd> full screen</div>
-<div class="counter" id="counter"></div>
+<div class="hint" id="hint"><kbd>←</kbd> <kbd>→</kbd> to move · <kbd>F</kbd> full screen</div>
 
 <script>
 const slides = [...document.querySelectorAll('.slide')];
-const counter = document.getElementById('counter'), progress = document.getElementById('progress'), hint = document.getElementById('hint');
+const hint = document.getElementById('hint');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cur = 0;
 
-// this page's own address, shown on the "twice" and closing slides
+// running head and page number on every slide
+slides.forEach((s, i) => {
+  if (i > 0) {
+    const rh = document.createElement('div'); rh.className = 'rh';
+    rh.innerHTML = '<span>DESOB 3022 · Publishing your work with GitHub</span><span></span>';
+    rh.lastChild.textContent = s.dataset.part || '';
+    s.prepend(rh);
+  }
+  const pn = document.createElement('div'); pn.className = 'pn'; pn.textContent = (i + 1) + ' / ' + slides.length; s.append(pn);
+});
+
+// this page's own address, wherever it is hosted
 const here = location.href.split('#')[0].replace(/index\.html$/, '');
-document.querySelectorAll('[data-here]').forEach(el => el.textContent = here);
+document.querySelectorAll('[data-here]').forEach(el => { el.textContent = here.replace(/^https?:\/\//, '').replace(/\/$/, ''); if (el.hasAttribute('data-href')) el.href = here; });
+document.querySelectorAll('[data-abs]').forEach(el => { el.textContent = (here + el.dataset.abs).replace(/^https?:\/\//, ''); });
 
 function show(n, scroll = true) {
   cur = Math.max(0, Math.min(slides.length - 1, n));
   if (scroll) slides[cur].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-  counter.textContent = String(cur + 1).padStart(2, '0') + ' / ' + slides.length;
-  progress.style.width = ((cur + 1) / slides.length * 100) + '%';
   history.replaceState(null, '', '#' + (cur + 1));
 }
 addEventListener('keydown', e => {
@@ -835,24 +1138,12 @@ addEventListener('keydown', e => {
   else if (k === 'End') { e.preventDefault(); show(slides.length - 1); }
   else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
 });
-// keep the counter right when someone scrolls or swipes instead of using keys
 const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) show(slides.indexOf(en.target), false); }), { threshold: 0.55 });
 slides.forEach(s => io.observe(s));
 const start = parseInt(location.hash.slice(1), 10);
-if (start > 0) { slides[start - 1]?.scrollIntoView(); show(start - 1, false); } else show(0, false);
+if (start > 0) { slides[start - 1]?.scrollIntoView(); show(start - 1, false); }
 
-// title mosaic: swap one picture every few seconds
-const pool = ['sketch-02','sketch-03','sketch-05','sketch-07','model-01','model-02','model-04','model-06','render-01','render-03','render-05','render-07','sketch-04','render-02','model-03','model-05','sketch-06','render-04','render-06','model-07','sketch-01'];
-const tiles = [...document.querySelectorAll('#mosaic img')];
-let pi = 0;
-if (!reduce) setInterval(() => {
-  const t = tiles[Math.floor(Math.random() * tiles.length)];
-  const shown = new Set(tiles.map(x => x.getAttribute('src')));
-  let next; do { next = 'assets/class/' + pool[pi++ % pool.length] + '.jpg'; } while (shown.has(next));
-  t.style.opacity = 0; setTimeout(() => { t.src = next; t.onload = () => t.style.opacity = 1; }, 900);
-}, 2600);
-
-// folder tree: hover a file to peek at it
+// folder tree: point at a file to see it
 const peek = document.getElementById('peek');
 document.querySelectorAll('#tree [data-img]').forEach(el => {
   const on = () => { peek.src = el.dataset.img; peek.classList.add('on'); };
@@ -861,7 +1152,7 @@ document.querySelectorAll('#tree [data-img]').forEach(el => {
   el.addEventListener('mouseleave', off); el.addEventListener('blur', off);
 });
 
-// copy buttons on the prompts (copies the text without the button label)
+// copy buttons on the prompts
 document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', async () => {
   const box = document.getElementById(b.dataset.copy).cloneNode(true);
   box.querySelector('.copy-btn').remove();
@@ -869,19 +1160,19 @@ document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', 
   b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1600);
 }));
 
-// live embed: scale the 1440 × 900 page to fit its frame; hand the keyboard back after
+// live example: scale the 1440 × 900 page to its frame; hand the keyboard back afterwards
 const embed = document.getElementById('embed'), frame = embed.querySelector('iframe');
 new ResizeObserver(() => { frame.style.transform = `scale(${embed.clientWidth / 1440})`; }).observe(embed);
 embed.addEventListener('mouseleave', () => { frame.blur(); window.focus(); });
 
-// studio checklist: click to tick, remembered on this device
+// checklist: click to tick, remembered on this device
 const todo = [...document.querySelectorAll('#todo li')];
-const saved = JSON.parse(localStorage.getItem('desob-todo') || '[]');
+const saved = JSON.parse(localStorage.getItem('desob-todo-2') || '[]');
 todo.forEach((li, n) => {
   if (saved[n]) li.classList.add('done');
   li.addEventListener('click', () => {
     li.classList.toggle('done');
-    localStorage.setItem('desob-todo', JSON.stringify(todo.map(x => x.classList.contains('done'))));
+    localStorage.setItem('desob-todo-2', JSON.stringify(todo.map(x => x.classList.contains('done'))));
   });
 });
 </script>
